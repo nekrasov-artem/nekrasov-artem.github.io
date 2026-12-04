@@ -16,7 +16,10 @@
     motionButton.setAttribute('aria-pressed', String(motionOff()));
     motionButton.textContent = reduced.matches ? 'Анимации отключены системой' : (preference ? 'Включить анимации' : 'Выключить анимации');
     $('.phone').style.transform = '';
-    if (motionOff()) $('.phone').getAnimations().forEach(animation => animation.cancel());
+    if (motionOff()) {
+      $('.phone').getAnimations().forEach(animation => animation.cancel());
+      $$('.workbench-object').forEach(object => object.getAnimations().forEach(animation => animation.cancel()));
+    }
   }
   motionButton.addEventListener('click', () => {
     preference = !preference;
@@ -61,6 +64,80 @@
   }
   window.addEventListener('hashchange', revealHash);
   revealHash();
+
+  // One palette controller serves both the cover selector and scroll-linked chapters.
+  const palettes = { overview: '#141615', ktm: '#182016', colife: '#b34420', bot: '#c2dcec' };
+  const chapters = $$('[data-case-palette]');
+  const hero = $('.hero--experience');
+  const heroTabs = $$('[data-hero-case]');
+  const workbench = $('.hero-workbench');
+  let selectedHero = 'ktm';
+  let paletteFrame = 0;
+  function applyPalette(key) {
+    if (!palettes[key]) key = 'overview';
+    if (root.dataset.activeCase !== key) root.dataset.activeCase = key;
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.content = palettes[key];
+    $$('[data-case-nav]').forEach(link => {
+      if (link.dataset.caseNav === key) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function updatePalette() {
+    paletteFrame = 0;
+    const line = innerHeight * .4;
+    let key = 'overview';
+    if (hero && hero.getBoundingClientRect().bottom > line) key = selectedHero;
+    for (const chapter of chapters) {
+      const rect = chapter.getBoundingClientRect();
+      if (rect.top <= line && rect.bottom > line) { key = chapter.dataset.casePalette; break; }
+    }
+    applyPalette(key);
+  }
+  function schedulePalette() {
+    if (!paletteFrame) paletteFrame = requestAnimationFrame(updatePalette);
+  }
+  function selectHero(key, focus = false) {
+    selectedHero = key;
+    workbench.dataset.previewCase = key;
+    heroTabs.forEach(tab => {
+      const active = tab.dataset.heroCase === key;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      if (active && focus) tab.focus();
+    });
+    applyPalette(key);
+    const object = $('.hero-case-panel:not([hidden]) .workbench-object');
+    if (object && !motionOff()) object.animate([
+      { opacity: .35, transform: 'translateY(12px) rotate(-2deg)' },
+      { opacity: 1, transform: 'none' }
+    ], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  heroTabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectHero(tab.dataset.heroCase));
+    tab.addEventListener('keydown', event => {
+      let target = i;
+      if (event.key === 'ArrowRight') target = (i + 1) % heroTabs.length;
+      else if (event.key === 'ArrowLeft') target = (i + heroTabs.length - 1) % heroTabs.length;
+      else if (event.key === 'Home') target = 0;
+      else if (event.key === 'End') target = heroTabs.length - 1;
+      else return;
+      event.preventDefault();
+      selectHero(heroTabs[target].dataset.heroCase, true);
+    });
+  });
+  window.addEventListener('scroll', schedulePalette, { passive: true });
+  window.addEventListener('resize', schedulePalette, { passive: true });
+  window.addEventListener('hashchange', schedulePalette);
+  window.addEventListener('load', schedulePalette);
+  $$('details').forEach(detail => detail.addEventListener('toggle', schedulePalette));
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(schedulePalette);
+    chapters.forEach(chapter => observer.observe(chapter));
+  }
+  document.fonts?.ready.then(schedulePalette);
+  updatePalette();
 
   $$('[data-gag]').forEach(gag => {
     const btn = $('.gag__toggle', gag);
@@ -145,6 +222,7 @@
     const item = items[index];
     const valid = Boolean(item?.sources?.length);
     video.hidden = !valid;
+    video.setAttribute('aria-label', item?.title || 'Видеоматериалы проекта');
     placeholder.hidden = valid;
     if (item?.poster) video.poster = item.poster; else video.removeAttribute('poster');
     title.textContent = item ? item.title : `${library[project]?.title || project} · материалы готовятся`;
@@ -325,5 +403,5 @@
     }, { threshold: .35 });
     arrival.observe(phone);
   }
-  selectProject('ktm');
+  selectProject('colife');
 })();

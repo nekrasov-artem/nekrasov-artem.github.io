@@ -26,9 +26,9 @@ for file in [ROOT/'index.html',ROOT/'offers/_template/index.html',ROOT/'colifeof
         if not target.exists(): errors.append(f'Missing file: {ref} in {file}')
         if not url.path and url.fragment and url.fragment not in page.ids: errors.append(f'Missing anchor: {ref}')
     if file==ROOT/'index.html' and any(urlsplit(x).scheme for x in page.assets): errors.append('External primary CSS/JS dependency')
-css=(ROOT/'css/portfolio.css').read_text()
+css='\n'.join(file.read_text() for file in (ROOT/'css').glob('*.css'))
 for ref in re.findall(r'url\([\'"]?([^\)\'\"]+)',css):
-    if not ref.startswith('data:') and not (ROOT/'css'/ref).resolve().exists(): errors.append(f'Missing CSS asset {ref}')
+    if not ref.startswith(('data:', '#')) and not (ROOT/'css'/ref).resolve().exists(): errors.append(f'Missing CSS asset {ref}')
 original=subprocess.check_output(['git','show','main:index.html'],cwd=ROOT,text=True)
 current=(ROOT/'index.html').read_text()
 for case in ('ktm','colife','bot'):
@@ -45,4 +45,17 @@ for prefix in ('colifeoffer','assets/img','assets/cv','assets/favicon.svg'):
 if errors:
     raise SystemExit('\n'.join(errors))
 print('PASS: references, unique IDs, anchors, local CSS/JS, all original case paragraphs/list items, and preserved offer/photos/CV.')
-print('Initial asset budget:',sum((ROOT/x).stat().st_size for x in ['index.html','css/portfolio.css','js/portfolio.js','data/videos.js','assets/fonts/montserrat-cyrillic.woff2','assets/fonts/montserrat-latin.woff2','assets/img/artem-cutout.webp']),'bytes (uncompressed, excluding lazy diploma and CV).')
+print('Initial asset budget:',sum((ROOT/x).stat().st_size for x in ['index.html','css/portfolio.css','css/experience.css','js/portfolio.js','data/videos.js','assets/fonts/montserrat-cyrillic.woff2','assets/fonts/montserrat-latin.woff2','assets/img/artem-cutout.webp']),'bytes (uncompressed, excluding lazy diploma, CV and media posters).')
+
+# Controlled data file is plain JS and can be evaluated without a browser.
+import json
+media = json.loads(subprocess.check_output(['node','-e',"global.window={};require('./data/videos.js');console.log(JSON.stringify(window.PORTFOLIO_VIDEOS));"],cwd=ROOT,text=True))
+count=0
+for project in media.values():
+    for video in project['videos']:
+        count += 1
+        for ref in [video.get('poster')] + [source['src'] for source in video['sources']]:
+            if ref and not urlsplit(ref).scheme:
+                file = ROOT/ref
+                assert file.exists() and file.stat().st_size>0, f'Missing media: {ref}'
+print(f'PASS: {count} video entries resolve to non-empty media and poster files.')
