@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Dependency-free checks for static-site references, IDs and preserved assets."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+import subprocess, re
+ROOT = Path(__file__).resolve().parents[1]
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.ids=[]; self.refs=[]; self.assets=[]
+    def handle_starttag(self, tag, attrs):
+        a=dict(attrs)
+        if 'id' in a: self.ids.append(a['id'])
+        for field in ('src','href','poster'):
+            if a.get(field): self.refs.append(a[field])
+        if tag in ('script','link') and (a.get('src') or a.get('rel')=='stylesheet'):
+            self.assets.append(a.get('src') or a.get('href'))
+errors=[]
+for file in [ROOT/'index.html',ROOT/'offers/_template/index.html',ROOT/'colifeoffer/index.html']:
+    page=Page(); page.feed(file.read_text())
+    if len(page.ids)!=len(set(page.ids)): errors.append(f'Duplicate IDs: {file}')
+    for ref in page.refs:
+        url=urlsplit(ref)
+        if url.scheme or url.netloc: continue
+        target=(file.parent/unquote(url.path)).resolve() if url.path else file
+        if not target.exists(): errors.append(f'Missing file: {ref} in {file}')
+        if not url.path and url.fragment and url.fragment not in page.ids: errors.append(f'Missing anchor: {ref}')
+    if file==ROOT/'index.html' and any(urlsplit(x).scheme for x in page.assets): errors.append('External primary CSS/JS dependency')
+css=(ROOT/'css/portfolio.css').read_text()
+for ref in re.findall(r'url\([\'"]?([^\)\'\"]+)',css):
+    if not ref.startswith('data:') and not (ROOT/'css'/ref).resolve().exists(): errors.append(f'Missing CSS asset {ref}')
+original=subprocess.check_output(['git','show','main:index.html'],cwd=ROOT,text=True)
+current=(ROOT/'index.html').read_text()
+for case in ('ktm','colife','bot'):
+    old=re.search(r'<article\b[^>]*id="case-'+case+r'".*?</article>',original,re.S)[0]
+    new=re.search(r'<article\b[^>]*id="case-'+case+r'".*?</article>',current,re.S)[0]
+    for paragraph in re.findall(r'<p\b[^>]*>.*?</p>',old,re.S):
+        if paragraph not in new: errors.append(f'Original paragraph changed/lost in {case}: {paragraph[:100]}')
+    for item in re.findall(r'<li\b[^>]*>.*?</li>',old,re.S):
+        if item not in new: errors.append(f'Original list content changed/lost in {case}: {item[:100]}')
+# All original personal assets and offer must remain byte-identical.
+for prefix in ('colifeoffer','assets/img','assets/cv','assets/favicon.svg'):
+    changed=subprocess.check_output(['git','diff','main','--',prefix],cwd=ROOT,text=True)
+    if changed: errors.append(f'Existing material modified: {prefix}')
+if errors:
+    raise SystemExit('\n'.join(errors))
+print('PASS: references, unique IDs, anchors, local CSS/JS, all original case paragraphs/list items, and preserved offer/photos/CV.')
+print('Initial asset budget:',sum((ROOT/x).stat().st_size for x in ['index.html','css/portfolio.css','js/portfolio.js','data/videos.js','assets/fonts/montserrat-cyrillic.woff2','assets/fonts/montserrat-latin.woff2','assets/img/artem-cutout.webp']),'bytes (uncompressed, excluding lazy diploma and CV).')
