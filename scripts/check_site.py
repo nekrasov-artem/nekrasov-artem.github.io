@@ -48,7 +48,7 @@ for relative in original_files:
 if errors:
     raise SystemExit('\n'.join(errors))
 print('PASS: references, unique IDs, anchors, local CSS/JS, all original case paragraphs/list items, and preserved offer/photos/CV.')
-print('Initial asset budget:',sum((ROOT/x).stat().st_size for x in ['index.html','css/portfolio.css','css/studio.css','js/portfolio.js','data/videos.js','assets/fonts/montserrat-cyrillic.woff2','assets/fonts/montserrat-latin.woff2','assets/img/artem-cutout.webp']),'bytes (uncompressed, excluding lazy diploma, CV and media posters).')
+print('Initial asset budget:',sum((ROOT/x).stat().st_size for x in ['index.html','css/portfolio.css','css/studio.css','js/portfolio.js','data/videos.js','assets/fonts/onest-cyrillic.woff2','assets/fonts/onest-latin.woff2','assets/fonts/oswald-cyrillic.woff2','assets/fonts/oswald-latin.woff2','assets/img/artem-cutout.webp']),'bytes (uncompressed, excluding lazy diploma, CV and media posters).')
 
 # Controlled data file is plain JS and can be evaluated without a browser.
 import json

@@ -1,39 +1,39 @@
 /* Studio edition: editorial hierarchy, real media and shared case palettes. */
 :root, :root[data-active-case="overview"] {
   color-scheme: light;
-  --bg: #f2f1e9;
-  --surface: #e7e8df;
+  --bg: #f5f6f8;
+  --surface: #e8edef;
   --text: #19211c;
   --muted: #59645b;
   --line: #bfc6b9;
   --accent: #315940;
 }
 :root[data-active-case="ktm"], .case-chapter--ktm {
-  color-scheme: light;
-  --bg: #d8efad;
-  --surface: #e6f4ce;
-  --text: #18271b;
-  --muted: #45583b;
-  --line: #91aa70;
-  --accent: #284f32;
+  color-scheme: dark;
+  --bg: #102b23;
+  --surface: #1c392e;
+  --text: #f0f8df;
+  --muted: #bfd0bc;
+  --line: #526b51;
+  --accent: #d6f581;
 }
 :root[data-active-case="colife"], .case-chapter--colife {
   color-scheme: light;
-  --bg: #ffad89;
-  --surface: #ffc4a9;
+  --bg: #ffb48a;
+  --surface: #ffd0b0;
   --text: #38221b;
   --muted: #69402f;
   --line: #bd795d;
   --accent: #5e3325;
 }
 :root[data-active-case="bot"], .case-chapter--bot {
-  color-scheme: light;
-  --bg: #cbd9f1;
-  --surface: #dfe7f7;
-  --text: #203251;
-  --muted: #40587c;
-  --line: #8d9fbd;
-  --accent: #284f85;
+  color-scheme: dark;
+  --bg: #101d45;
+  --surface: #1c2d56;
+  --text: #eef3ff;
+  --muted: #bac9ed;
+  --line: #52658e;
+  --accent: #a9c8ff;
 }
 html { scroll-padding-top: 100px; }
 body { transition: background-color .65s ease, color .45s ease; }
@@ -561,3 +561,109 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .colife-filmstrip > a { display: block; }
 .fallback-videos { display: grid; gap: 8px; margin-top: 20px; font-size: 14px; }
 .fallback-videos a { text-decoration: underline; min-height: 44px; display: flex; align-items: center; }
+
+/* Art direction: condensed display type, dimensional case environments. */
+body { font-family: Onest, Arial, sans-serif; }
+.hero--experience h1, .hero--experience h1 em,
+.section-heading h2, .project-overview h3, .education-copy h2,
+.contact h2, .contact h2 em {
+  font-family: Oswald, 'Arial Narrow', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+.hero--experience h1 { font-size: clamp(68px, 7.4vw, 126px); line-height: 1.07; }
+.hero--experience h1 em { font-size: 1em; line-height: 1.07; font-weight: 400; }
+.hero--experience h1 em::after { content: ''; display: block; width: 76px; height: 5px; margin-top: 22px; background: var(--accent); }
+.section-heading h2, .education-copy h2 { font-size: clamp(48px, 5.5vw, 84px); line-height: 1.08; }
+.project-overview h3 { font-size: clamp(56px, 6vw, 94px); line-height: 1.06; max-width: 560px; }
+.contact h2 { font-size: clamp(58px, 8vw, 128px); }
+.contact h2 em { font-size: 1em; line-height: 1.06; }
+.metric, .scene-result strong, .colife-visual-result b, .bot-model-result b, .ktm-poster-bottom b { font-family: Onest, Arial, sans-serif; font-weight: 600; letter-spacing: -.06em; }
+.hero-kicker, .hero-scene-label, .hero-case-tabs button span, .eyebrow { font-family: Onest, Arial, sans-serif; letter-spacing: .09em; }
+.project-task { font-weight: 400; }
+.case-chapter { position: relative; isolation: isolate; padding-top: 90px; }
+.case-chapter::before, .case-chapter::after { content: ''; position: absolute; pointer-events: none; z-index: -1; }
+.case-chapter::before { inset: 0 0 auto; height: 900px; mask-image: linear-gradient(#000 65%, transparent); }
+.case-chapter::after { width: 600px; height: 600px; right: -180px; top: -120px; border-radius: 50%; }
+.case-chapter .project-feature, .case-chapter .case-details { position: relative; }
+.case-chapter--ktm {
+  background: radial-gradient(ellipse at 80% 10%, #3d5732 0, transparent 48%), #102b23;
+}
+.case-chapter--ktm::before {
+  background-image: linear-gradient(90deg, #102b23 18%, #102b2300 72%), url('../assets/img/case-city.svg');
+  background-size: cover, 1000px 850px; background-position: center, right top; background-repeat: no-repeat;
+  opacity: .8;
+}
+.case-chapter--ktm::after { border: 1px solid #ccf78630; box-shadow: 0 0 0 80px #ccf78608, 0 0 0 160px #ccf78605; }
+.case-chapter--ktm .ktm-poster { background: linear-gradient(135deg, #e1fa9a, #b0d264); color: #102b23; box-shadow: 15px 20px 0 #050f0b55, 0 30px 65px #0004; }
+.ktm-poster > strong { font-family: Oswald, 'Arial Narrow', sans-serif; font-weight: 500; font-size: clamp(60px, 6vw, 90px); line-height: 1.04; letter-spacing: -.02em; }
+.case-chapter--ktm .poster-period { color: #26402a; }
+.case-chapter--ktm .ktm-poster > svg { fill: #244731; filter: drop-shadow(8px 10px 0 #97b75a); }
+.case-chapter--ktm .channel-line { color: var(--muted); }
+.case-chapter--colife {
+  background: radial-gradient(ellipse at 90% 12%, #f26b29 0, transparent 55%), #ffb48a;
+}
+.case-chapter--colife::before {
+  background: linear-gradient(90deg, #ffb48a 20%, #ffb48af0 40%, #e6813c26 100%), url('../assets/img/stills/colife-interior.webp') right 37% / 65% auto no-repeat;
+  opacity: .65;
+}
+.case-chapter--colife::after { background: #ffc05c; filter: blur(70px); opacity: .3; }
+.case-chapter--colife .colife-filmstrip a { border: 5px solid #fff2df; box-shadow: 0 20px 45px #70300d40; }
+.case-chapter--bot { background: radial-gradient(ellipse at 80% 0, #2d4c9c 0, transparent 60%), #101d45; }
+.case-chapter--bot::before {
+  background-image: linear-gradient(90deg, #101d45 10%, #101d4500 75%), url('../assets/img/case-signal.svg');
+  background-size: cover, 1000px 800px; background-repeat: no-repeat; background-position: center, right top;
+}
+.case-chapter--bot::after { background: #5787ed; opacity: .14; filter: blur(65px); }
+.case-chapter--bot .bot-art { background: linear-gradient(135deg, #ffffff18, #ffffff05); border-color: #91aff080; color: #eef3ff; box-shadow: -12px 15px 0 #080e2944, 0 24px 65px #0003; backdrop-filter: blur(12px); }
+.case-chapter--bot .bot-art > .eyebrow { color: #bac9ed; }
+.case-chapter--bot .bot-model-core { background: #bcd5ff; color: #101d45; box-shadow: 5px 5px 0 #668ed280; }
+.case-chapter--bot .bot-model > i { background: #8eb6ff; }
+.case-chapter--bot .bot-model-result { border-color: #91aff080; }
+.case-chapter .case-details { background: var(--bg); border: 1px solid var(--line); padding-inline: 24px; border-radius: 8px; }
+.case-chapter .case-details[open] { box-shadow: 0 20px 45px #0002; }
+.case-chapter .case__title { font-family: Oswald, 'Arial Narrow', sans-serif; font-weight: 500; letter-spacing: -.015em; }
+.case-chapter .case__title em { font-family: inherit; font-style: normal; }
+.case-chapter--ktm .spec__hint, .case-chapter--bot .spec__hint { color: var(--muted); }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .hero--experience h1 { font-size: 7.3vw; }
+  .ktm-poster > strong { font-size: 63px; }
+}
+@media (max-width: 900px) {
+  .hero--experience h1 { font-size: clamp(64px, 12vw, 100px); }
+  .hero--experience h1 em { white-space: normal; }
+  .case-chapter { padding-top: 64px; }
+  .project-overview h3 { font-size: clamp(58px, 10vw, 84px); }
+  .case-chapter::before { height: 1350px; background-position: center, center 420px; }
+  .case-chapter--ktm::before { background-image: linear-gradient(#102b23 22%, #102b2300 68%), url('../assets/img/case-city.svg'); }
+  .case-chapter--colife::before { background-image: linear-gradient(#ffb48a 20%, #ffb48aef 45%, #ffb48a44 100%), url('../assets/img/stills/colife-interior.webp'); background-size: cover, 100% auto; }
+  .case-chapter--bot::before { background-image: linear-gradient(#101d45 15%, #101d4500 70%), url('../assets/img/case-signal.svg'); }
+  .ktm-poster > strong { font-size: 70px; }
+}
+@media (max-width: 600px) {
+  .hero--experience h1 { font-size: clamp(49px, 13.5vw, 76px); line-height: 1.1; }
+  .hero--experience h1 em::after { width: 48px; height: 4px; margin-top: 18px; }
+  .section-heading h2, .education-copy h2 { font-size: clamp(40px, 10.5vw, 60px); }
+  .project-overview h3 { font-size: clamp(49px, 12.5vw, 68px); }
+  .case-chapter .case-details { padding-inline: 16px; }
+  .case-chapter::after { width: 380px; height: 380px; right: -220px; }
+  .ktm-poster > strong { font-size: clamp(52px, 14vw, 72px); }
+  .project-task, .timeline > div > p:last-child { font-size: 16px; }
+  .contact h2 { font-size: clamp(44px, 11vw, 66px); }
+}
+@media print {
+  .case-chapter::before, .case-chapter::after { display: none; }
+}
+@media (max-width: 600px) {
+  .ktm-poster > svg { width: 64px; height: 74px; top: 92px; right: 14px; }
+}
+.bot-model-result { flex-wrap: wrap; row-gap: 14px; }
+.bot-model-result b, .ktm-poster-bottom b, .colife-visual-result b { white-space: nowrap; }
+@media (max-width: 900px) {
+  .ktm-poster > svg { width: 64px; height: 74px; top: 92px; right: 14px; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .hero--experience h1 { font-size: 9.2vw; }
+}

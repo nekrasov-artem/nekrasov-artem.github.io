@@ -66,7 +66,7 @@
   revealHash();
 
   // One palette controller serves both the cover selector and scroll-linked chapters.
-  const palettes = { overview: '#f2f1e9', ktm: '#d8efad', colife: '#ffad89', bot: '#cbd9f1' };
+  const palettes = { overview: '#f5f6f8', ktm: '#102b23', colife: '#ffb48a', bot: '#101d45' };
   const chapters = $$('[data-case-palette]');
   const hero = $('.hero--experience');
   const heroTabs = $$('[data-hero-case]');
