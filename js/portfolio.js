@@ -17,8 +17,7 @@
     motionButton.textContent = reduced.matches ? 'Анимации отключены системой' : (preference ? 'Включить анимации' : 'Выключить анимации');
     $('.phone').style.transform = '';
     if (motionOff()) {
-      $('.phone').getAnimations().forEach(animation => animation.cancel());
-      $$('.workbench-object').forEach(object => object.getAnimations().forEach(animation => animation.cancel()));
+      document.getAnimations().forEach(animation => animation.cancel());
     }
   }
   motionButton.addEventListener('click', () => {
@@ -51,6 +50,7 @@
   if (new URLSearchParams(location.search).has('draft')) {
     root.classList.add('is-draft');
     $('.draftbar').hidden = false;
+    $('.media-tools').hidden = false;
   }
   const caseMap = { 'case-ktm': 'details-ktm', 'case-colife': 'details-colife', 'case-bot': 'details-bot', 'irony': null };
   function revealHash() {
@@ -66,16 +66,17 @@
   revealHash();
 
   // One palette controller serves both the cover selector and scroll-linked chapters.
-  const palettes = { overview: '#141615', ktm: '#182016', colife: '#b34420', bot: '#c2dcec' };
+  const palettes = { overview: '#f2f1e9', ktm: '#d8efad', colife: '#ffad89', bot: '#cbd9f1' };
   const chapters = $$('[data-case-palette]');
   const hero = $('.hero--experience');
   const heroTabs = $$('[data-hero-case]');
   const workbench = $('.hero-workbench');
-  let selectedHero = 'ktm';
+  let selectedHero = 'overview';
   let paletteFrame = 0;
   function applyPalette(key) {
     if (!palettes[key]) key = 'overview';
-    if (root.dataset.activeCase !== key) root.dataset.activeCase = key;
+    if (root.dataset.activeCase === key) return;
+    root.dataset.activeCase = key;
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.content = palettes[key];
     $$('[data-case-nav]').forEach(link => {
@@ -100,6 +101,7 @@
   function selectHero(key, focus = false) {
     selectedHero = key;
     workbench.dataset.previewCase = key;
+    $('.scene-live-label').textContent = { ktm: 'Keys To Moscow / медиабизнес', colife: 'Colife / органическое привлечение', bot: 'Telegram-бот / подписочный продукт' }[key];
     heroTabs.forEach(tab => {
       const active = tab.dataset.heroCase === key;
       tab.setAttribute('aria-selected', String(active));
@@ -157,6 +159,7 @@
   // One player serves every case. No media URLs are guessed or eagerly requested.
   const library = window.PORTFOLIO_VIDEOS || {};
   const video = $('#portfolio-video');
+  const videoCover = $('#video-cover');
   const placeholder = $('.video-empty');
   const phone = $('.phone');
   const area = $('.phone-area');
@@ -221,7 +224,10 @@
     index = i;
     const item = items[index];
     const valid = Boolean(item?.sources?.length);
-    video.hidden = !valid;
+    video.hidden = true;
+    videoCover.hidden = !valid || !item.poster;
+    if (item?.poster) { videoCover.src = item.poster; videoCover.alt = item.title; }
+    else videoCover.removeAttribute('src');
     video.setAttribute('aria-label', item?.title || 'Видеоматериалы проекта');
     placeholder.hidden = valid;
     if (item?.poster) video.poster = item.poster; else video.removeAttribute('poster');
@@ -280,6 +286,8 @@
       video.append(track);
     }
     loaded = true;
+    video.hidden = false;
+    videoCover.hidden = true;
     video.controls = true;
     video.load();
     loadWatchdog = setTimeout(() => {
@@ -337,6 +345,10 @@
     if (!document.fullscreenElement) fullscreen.focus();
   });
   fullscreen.addEventListener('click', async () => {
+    if (!loaded) {
+      loadItem();
+      video.play().catch(() => { status.textContent = 'Для запуска используйте управление внутри видео.'; });
+    }
     if (area.requestFullscreen) {
       try { await area.requestFullscreen(); exit.hidden = false; exit.focus(); return; } catch { /* Continue with inline overlay. */ }
     }
@@ -402,6 +414,52 @@
       }
     }, { threshold: .35 });
     arrival.observe(phone);
+  }
+  // Covers open the same real player; no additional video instances or eager requests.
+  $$('[data-play-project]').forEach(control => control.addEventListener('click', async event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+    event.preventDefault();
+    selectProject(control.dataset.playProject);
+    const target = Number(control.dataset.playIndex || 0);
+    if (!items[target]) return;
+    selectItem(target);
+    area.scrollIntoView({ behavior: motionOff() ? 'instant' : 'smooth', block: 'center' });
+    loadItem();
+    const epoch = loadEpoch;
+    try { await video.play(); }
+    catch (error) {
+      if (epoch === loadEpoch && error.name !== 'AbortError') status.textContent = 'Нажмите «Воспроизвести», чтобы запустить ролик.';
+    }
+  }));
+  // Small spatial response for the editorial cover. Disabled on touch and reduced motion.
+  let sceneFrame = 0;
+  workbench.addEventListener('pointermove', event => {
+    if (motionOff() || !finePointer.matches) return;
+    cancelAnimationFrame(sceneFrame);
+    sceneFrame = requestAnimationFrame(() => {
+      if (motionOff()) return;
+      const rect = workbench.getBoundingClientRect();
+      const object = $('.hero-case-panel:not([hidden]) .workbench-object');
+      object.style.setProperty('--tilt-x', `${-(event.clientY - rect.top - rect.height / 2) / rect.height * 5}deg`);
+      object.style.setProperty('--tilt-y', `${(event.clientX - rect.left - rect.width / 2) / rect.width * 6}deg`);
+    });
+  });
+  workbench.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(sceneFrame);
+    $$('.workbench-object').forEach(object => { object.style.removeProperty('--tilt-x'); object.style.removeProperty('--tilt-y'); });
+  });
+  if ('IntersectionObserver' in window) {
+    const sceneObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        if (!motionOff()) entry.target.animate([
+          { opacity: .7, translate: '0 20px' },
+          { opacity: 1, translate: '0 0' }
+        ], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        sceneObserver.unobserve(entry.target);
+      });
+    }, { threshold: .2 });
+    $$('.ktm-art, .colife-filmstrip, .bot-art, .compact-project').forEach(element => sceneObserver.observe(element));
   }
   selectProject('colife');
 })();

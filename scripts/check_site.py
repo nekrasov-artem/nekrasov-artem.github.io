@@ -39,13 +39,16 @@ for case in ('ktm','colife','bot'):
     for item in re.findall(r'<li\b[^>]*>.*?</li>',old,re.S):
         if item not in new: errors.append(f'Original list content changed/lost in {case}: {item[:100]}')
 # All original personal assets and offer must remain byte-identical.
-for prefix in ('colifeoffer','assets/img','assets/cv','assets/favicon.svg'):
-    changed=subprocess.check_output(['git','diff','main','--',prefix],cwd=ROOT,text=True)
-    if changed: errors.append(f'Existing material modified: {prefix}')
+original_files = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', 'main', '--', 'colifeoffer', 'assets/img', 'assets/cv', 'assets/favicon.svg'], cwd=ROOT, text=True).splitlines()
+for relative in original_files:
+    original_bytes = subprocess.check_output(['git', 'show', 'main:' + relative], cwd=ROOT)
+    file = ROOT / relative
+    if not file.exists() or file.read_bytes() != original_bytes:
+        errors.append(f'Existing material modified: {relative}')
 if errors:
     raise SystemExit('\n'.join(errors))
 print('PASS: references, unique IDs, anchors, local CSS/JS, all original case paragraphs/list items, and preserved offer/photos/CV.')
-print('Initial asset budget:',sum((ROOT/x).stat().st_size for x in ['index.html','css/portfolio.css','css/experience.css','js/portfolio.js','data/videos.js','assets/fonts/montserrat-cyrillic.woff2','assets/fonts/montserrat-latin.woff2','assets/img/artem-cutout.webp']),'bytes (uncompressed, excluding lazy diploma, CV and media posters).')
+print('Initial asset budget:',sum((ROOT/x).stat().st_size for x in ['index.html','css/portfolio.css','css/studio.css','js/portfolio.js','data/videos.js','assets/fonts/montserrat-cyrillic.woff2','assets/fonts/montserrat-latin.woff2','assets/img/artem-cutout.webp']),'bytes (uncompressed, excluding lazy diploma, CV and media posters).')
 
 # Controlled data file is plain JS and can be evaluated without a browser.
 import json
