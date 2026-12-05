@@ -1,4 +1,3 @@
-/* Local media supplied by the owner for this preview. Provenance: docs/MEDIA_SOURCES.md. */
 window.PORTFOLIO_VIDEOS = {
   "ktm": {
     "title": "Keys To Moscow",
@@ -49,25 +48,25 @@ window.PORTFOLIO_VIDEOS = {
     "title": "Продакшн",
     "videos": [
       {
-        "id": "behind-a-cut",
-        "title": "Бэкстейдж · съёмка на улице",
-        "description": "Фрагмент со съёмочной площадки.",
-        "poster": "assets/img/video/behind-a-cut.webp",
+        "id": "camera-rig",
+        "title": "Камера на стабилизаторе",
+        "description": "Крупный план камеры у открытой двери автомобиля.",
+        "poster": "assets/img/video/camera-rig.webp",
         "sources": [
           {
-            "src": "assets/video/behind-a-cut.mp4",
+            "src": "assets/video/camera-rig.mp4",
             "type": "video/mp4"
           }
         ]
       },
       {
-        "id": "behind-b-cut",
-        "title": "Бэкстейдж · съёмка в паркинге",
-        "description": "Фрагмент со съёмочной площадки.",
-        "poster": "assets/img/video/behind-b-cut.webp",
+        "id": "monitor-set",
+        "title": "Контроль кадра",
+        "description": "Съёмка со стороны оператора. В кадре видны телефон и монитор камеры.",
+        "poster": "assets/img/video/monitor-set.webp",
         "sources": [
           {
-            "src": "assets/video/behind-b-cut.mp4",
+            "src": "assets/video/monitor-set.mp4",
             "type": "video/mp4"
           }
         ]
@@ -78,49 +77,49 @@ window.PORTFOLIO_VIDEOS = {
     "title": "Автомобильная индустрия",
     "videos": [
       {
-        "id": "family-cut",
-        "title": "Автомобиль для семьи",
-        "description": "Посадка и багажник в контексте выбора семейного автомобиля.",
-        "poster": "assets/img/video/family-cut.webp",
+        "id": "mercedes-set",
+        "title": "Mercedes на площадке",
+        "description": "Фронтальный план автомобиля перед съёмкой.",
+        "poster": "assets/img/video/mercedes-set.webp",
         "sources": [
           {
-            "src": "assets/video/family-cut.mp4",
+            "src": "assets/video/mercedes-set.mp4",
             "type": "video/mp4"
           }
         ]
       },
       {
-        "id": "artem-cut",
-        "title": "Автообзор с героиней",
-        "description": "Обзор через действия героини в кадре.",
-        "poster": "assets/img/video/artem-cut.webp",
+        "id": "presenter-set",
+        "title": "Ведущий и автомобиль",
+        "description": "Общий план с ведущим рядом с белым кроссовером.",
+        "poster": "assets/img/video/presenter-set.webp",
         "sources": [
           {
-            "src": "assets/video/artem-cut.mp4",
+            "src": "assets/video/presenter-set.mp4",
             "type": "video/mp4"
           }
         ]
       },
       {
-        "id": "oneway-style",
-        "title": "Mercedes · имиджевый ролик",
-        "description": "Силуэт, детали, движение камеры и монтаж.",
-        "poster": "assets/img/video/oneway-style.webp",
+        "id": "camera-rig",
+        "title": "Камера на стабилизаторе",
+        "description": "Крупный план камеры у открытой двери автомобиля.",
+        "poster": "assets/img/video/camera-rig.webp",
         "sources": [
           {
-            "src": "assets/video/oneway-style.mp4",
+            "src": "assets/video/camera-rig.mp4",
             "type": "video/mp4"
           }
         ]
       },
       {
-        "id": "oneway-compare",
-        "title": "Mercedes и BMW · сравнение",
-        "description": "Сравнение двух автомобилей с ведущим.",
-        "poster": "assets/img/video/oneway-compare.webp",
+        "id": "monitor-set",
+        "title": "Контроль кадра",
+        "description": "Съёмка со стороны оператора. В кадре видны телефон и монитор камеры.",
+        "poster": "assets/img/video/monitor-set.webp",
         "sources": [
           {
-            "src": "assets/video/oneway-compare.mp4",
+            "src": "assets/video/monitor-set.mp4",
             "type": "video/mp4"
           }
         ]

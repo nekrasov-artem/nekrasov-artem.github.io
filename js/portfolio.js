@@ -68,10 +68,6 @@
   // One palette controller serves both the cover selector and scroll-linked chapters.
   const palettes = { overview: '#f5f6f8', ktm: '#102b23', colife: '#ffb48a', bot: '#101d45' };
   const chapters = $$('[data-case-palette]');
-  const hero = $('.hero--experience');
-  const heroTabs = $$('[data-hero-case]');
-  const workbench = $('.hero-workbench');
-  let selectedHero = 'overview';
   let paletteFrame = 0;
   function applyPalette(key) {
     if (!palettes[key]) key = 'overview';
@@ -88,7 +84,6 @@
     paletteFrame = 0;
     const line = innerHeight * .4;
     let key = 'overview';
-    if (hero && hero.getBoundingClientRect().bottom > line) key = selectedHero;
     for (const chapter of chapters) {
       const rect = chapter.getBoundingClientRect();
       if (rect.top <= line && rect.bottom > line) { key = chapter.dataset.casePalette; break; }
@@ -98,37 +93,6 @@
   function schedulePalette() {
     if (!paletteFrame) paletteFrame = requestAnimationFrame(updatePalette);
   }
-  function selectHero(key, focus = false) {
-    selectedHero = key;
-    workbench.dataset.previewCase = key;
-    $('.scene-live-label').textContent = { ktm: 'Keys To Moscow / медиабизнес', colife: 'Colife / органическое привлечение', bot: 'Telegram-бот / подписочный продукт' }[key];
-    heroTabs.forEach(tab => {
-      const active = tab.dataset.heroCase === key;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-      if (active && focus) tab.focus();
-    });
-    applyPalette(key);
-    const object = $('.hero-case-panel:not([hidden]) .workbench-object');
-    if (object && !motionOff()) object.animate([
-      { opacity: .35, transform: 'translateY(12px) rotate(-2deg)' },
-      { opacity: 1, transform: 'none' }
-    ], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
-  }
-  heroTabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectHero(tab.dataset.heroCase));
-    tab.addEventListener('keydown', event => {
-      let target = i;
-      if (event.key === 'ArrowRight') target = (i + 1) % heroTabs.length;
-      else if (event.key === 'ArrowLeft') target = (i + heroTabs.length - 1) % heroTabs.length;
-      else if (event.key === 'Home') target = 0;
-      else if (event.key === 'End') target = heroTabs.length - 1;
-      else return;
-      event.preventDefault();
-      selectHero(heroTabs[target].dataset.heroCase, true);
-    });
-  });
   window.addEventListener('scroll', schedulePalette, { passive: true });
   window.addEventListener('resize', schedulePalette, { passive: true });
   window.addEventListener('hashchange', schedulePalette);
@@ -168,8 +132,7 @@
   const description = $('#reel-description');
   const list = $('.video-list');
   const play = $('#video-play');
-  const mute = $('#video-mute');
-  const fullscreen = $('#video-fullscreen');
+  const screenNav = $('.screen-nav');
   const previous = $('#video-prev');
   const next = $('#video-next');
   let project = 'ktm';
@@ -179,9 +142,7 @@
   let localURL = null;
   let loadEpoch = 0;
   let loadWatchdog = 0;
-  let fallback = false;
-  let oldFocus = null;
-  let oldOverflow = '';
+
   video.muted = true;
 
   function releaseMedia() {
@@ -232,16 +193,14 @@
     placeholder.hidden = valid;
     if (item?.poster) video.poster = item.poster; else video.removeAttribute('poster');
     title.textContent = item ? item.title : `${library[project]?.title || project} · материалы готовятся`;
-    description.textContent = item?.description || 'Оригинальные видео ещё не подключены. Витрина подготовлена для MP4 и WebM.';
+    description.textContent = item?.description || 'Для этого проекта пока нет роликов.';
     play.disabled = !valid;
-    mute.disabled = !valid;
-    fullscreen.disabled = !valid;
+    play.hidden = !valid;
+    screenNav.hidden = items.length < 2;
+    $('#clip-position').textContent = (index + 1) + ' / ' + items.length;
     previous.disabled = items.length < 2;
     next.disabled = items.length < 2;
     status.textContent = '';
-    play.textContent = 'Воспроизвести';
-    mute.textContent = video.muted ? 'Включить звук' : 'Выключить звук';
-    mute.setAttribute('aria-pressed', String(video.muted));
     paintList();
   }
   function selectProject(id) {
@@ -289,6 +248,7 @@
     video.hidden = false;
     videoCover.hidden = true;
     video.controls = true;
+    play.hidden = true;
     video.load();
     loadWatchdog = setTimeout(() => {
       if (epoch === loadEpoch && loaded && video.readyState < 2) status.textContent = 'Видео пока не загрузилось. Проверьте соединение или выберите другой файл.';
@@ -298,82 +258,18 @@
   play.addEventListener('click', async () => {
     if (!video.paused) { video.pause(); return; }
     loadItem();
+    video.focus({preventScroll:true});
     const epoch = loadEpoch;
     try { await video.play(); if (epoch === loadEpoch) status.textContent = ''; }
     catch (error) {
       if (epoch === loadEpoch && error.name !== 'AbortError') status.textContent = 'Видео не удалось воспроизвести. Проверьте файл или выберите другой ролик.';
     }
   });
-  video.addEventListener('play', () => { play.textContent = 'Пауза'; });
-  video.addEventListener('pause', () => { play.textContent = 'Воспроизвести'; });
-  video.addEventListener('ended', () => { play.textContent = 'Повторить'; });
   video.addEventListener('error', () => {
     if (loaded) status.textContent = 'Файл недоступен или формат не поддерживается. Можно выбрать другое видео.';
   });
-  video.addEventListener('volumechange', () => {
-    mute.textContent = video.muted ? 'Включить звук' : 'Выключить звук';
-    mute.setAttribute('aria-pressed', String(video.muted));
-  });
-  mute.addEventListener('click', () => { video.muted = !video.muted; });
   previous.addEventListener('click', () => selectItem((index - 1 + items.length) % items.length));
   next.addEventListener('click', () => selectItem((index + 1) % items.length));
-
-  // Native fullscreen when available, keyboard-accessible overlay otherwise.
-  const exit = document.createElement('button');
-  exit.type = 'button';
-  exit.className = 'fullscreen-exit';
-  exit.textContent = 'Закрыть полный экран';
-  exit.hidden = true;
-  area.append(exit);
-  function closeFallback() {
-    if (!fallback) return;
-    fallback = false;
-    area.classList.remove('video-fullscreen-fallback');
-    area.removeAttribute('role');
-    area.removeAttribute('aria-modal');
-    area.removeAttribute('aria-label');
-    exit.hidden = true;
-    $$('body > :not(main), main > :not(#showreel), #showreel > :not(.showreel-grid), .showreel-grid > :not(.phone-area)').forEach(el => { el.inert = false; });
-    document.body.style.overflow = oldOverflow;
-    oldFocus?.focus();
-  }
-  exit.addEventListener('click', async () => {
-    if (document.fullscreenElement) await document.exitFullscreen(); else closeFallback();
-  });
-  document.addEventListener('fullscreenchange', () => {
-    exit.hidden = !document.fullscreenElement;
-    if (!document.fullscreenElement) fullscreen.focus();
-  });
-  fullscreen.addEventListener('click', async () => {
-    if (!loaded) {
-      loadItem();
-      video.play().catch(() => { status.textContent = 'Для запуска используйте управление внутри видео.'; });
-    }
-    if (area.requestFullscreen) {
-      try { await area.requestFullscreen(); exit.hidden = false; exit.focus(); return; } catch { /* Continue with inline overlay. */ }
-    }
-    if (video.webkitEnterFullscreen && loaded) {
-      try { video.webkitEnterFullscreen(); return; } catch { /* Continue with inline overlay. */ }
-    }
-    fallback = true;
-    oldFocus = document.activeElement;
-    oldOverflow = document.body.style.overflow;
-    area.classList.add('video-fullscreen-fallback');
-    area.setAttribute('role', 'dialog');
-    area.setAttribute('aria-modal', 'true');
-    area.setAttribute('aria-label', 'Видео на весь экран');
-    $$('body > :not(main), main > :not(#showreel), #showreel > :not(.showreel-grid), .showreel-grid > :not(.phone-area)').forEach(el => { el.inert = true; });
-    document.body.style.overflow = 'hidden';
-    exit.hidden = false;
-    exit.focus();
-  });
-  document.addEventListener('keydown', e => {
-    if (!fallback) return;
-    if (e.key === 'Escape') { e.preventDefault(); closeFallback(); }
-    // Native controls live inside video's shadow DOM; cycle at the exit button.
-    if (e.key === 'Tab' && document.activeElement === exit && !e.shiftKey) { e.preventDefault(); video.focus(); }
-    else if (e.key === 'Tab' && document.activeElement === video && e.shiftKey) { e.preventDefault(); exit.focus(); }
-  });
 
   $('#local-video').addEventListener('change', e => {
     const file = e.target.files[0];
@@ -391,11 +287,11 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
   window.addEventListener('pagehide', releaseMedia);
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting && !document.fullscreenElement && !fallback) video.pause();
+    if (!entries[0].isIntersecting && !document.fullscreenElement) video.pause();
   }, { threshold: 0 }).observe(area);
   let pointerFrame = 0;
   area.addEventListener('pointermove', e => {
-    if (motionOff() || !finePointer.matches || fallback || document.fullscreenElement) return;
+    if (motionOff() || !finePointer.matches || document.fullscreenElement) return;
     cancelAnimationFrame(pointerFrame);
     pointerFrame = requestAnimationFrame(() => {
       if (motionOff()) return;
@@ -425,29 +321,13 @@
     selectItem(target);
     area.scrollIntoView({ behavior: motionOff() ? 'instant' : 'smooth', block: 'center' });
     loadItem();
+    video.focus({preventScroll:true});
     const epoch = loadEpoch;
     try { await video.play(); }
     catch (error) {
       if (epoch === loadEpoch && error.name !== 'AbortError') status.textContent = 'Нажмите «Воспроизвести», чтобы запустить ролик.';
     }
   }));
-  // Small spatial response for the editorial cover. Disabled on touch and reduced motion.
-  let sceneFrame = 0;
-  workbench.addEventListener('pointermove', event => {
-    if (motionOff() || !finePointer.matches) return;
-    cancelAnimationFrame(sceneFrame);
-    sceneFrame = requestAnimationFrame(() => {
-      if (motionOff()) return;
-      const rect = workbench.getBoundingClientRect();
-      const object = $('.hero-case-panel:not([hidden]) .workbench-object');
-      object.style.setProperty('--tilt-x', `${-(event.clientY - rect.top - rect.height / 2) / rect.height * 5}deg`);
-      object.style.setProperty('--tilt-y', `${(event.clientX - rect.left - rect.width / 2) / rect.width * 6}deg`);
-    });
-  });
-  workbench.addEventListener('pointerleave', () => {
-    cancelAnimationFrame(sceneFrame);
-    $$('.workbench-object').forEach(object => { object.style.removeProperty('--tilt-x'); object.style.removeProperty('--tilt-y'); });
-  });
   if ('IntersectionObserver' in window) {
     const sceneObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -461,5 +341,47 @@
     }, { threshold: .2 });
     $$('.ktm-art, .colife-filmstrip, .bot-art, .compact-project').forEach(element => sceneObserver.observe(element));
   }
-  selectProject('colife');
+  // Audio begins only after the visitor enables interface sounds.
+  const soundToggle = $('#sound-toggle');
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  let audio;
+  let soundsOn = false;
+  soundToggle.hidden = !AudioEngine;
+  function cue(paper) {
+    if (!soundsOn || !audio || audio.state !== 'running') return;
+    const t = audio.currentTime;
+    const gain = audio.createGain();
+    const voice = audio.createOscillator();
+    voice.type = paper ? 'triangle' : 'sine';
+    voice.frequency.setValueAtTime(paper ? 420 : 850, t);
+    voice.frequency.exponentialRampToValueAtTime(paper ? 95 : 490, t + .065);
+    gain.gain.setValueAtTime(.045, t);
+    gain.gain.exponentialRampToValueAtTime(.0001, t + .085);
+    voice.connect(gain).connect(audio.destination);
+    voice.onended = () => { voice.disconnect(); gain.disconnect(); };
+    voice.start(t);
+    voice.stop(t + .09);
+  }
+  soundToggle.addEventListener('click', async () => {
+    if (!audio) audio = new AudioEngine();
+    if (audio.state === 'suspended') await audio.resume();
+    soundsOn = !soundsOn;
+    soundToggle.setAttribute('aria-pressed', String(soundsOn));
+    soundToggle.textContent = soundsOn ? 'Звук вкл.' : 'Звук выкл.';
+    cue(false);
+  });
+  document.addEventListener('click', e => {
+    const control = e.target.closest('summary, [data-case-nav], [data-reel-project], .screen-nav button, .video-list button');
+    if (control) cue(control.matches('summary, [data-case-nav]'));
+  });
+  $$('.case-details').forEach(detail => detail.addEventListener('toggle', () => {
+    if (detail.open && !motionOff()) $('.detail-body', detail).animate(
+      [{opacity: .45, transform: 'translateY(-10px)'}, {opacity: 1, transform:'none'}],
+      {duration: 300, easing: 'ease-out'}
+    );
+  }));
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#auto-video') selectProject('auto');
+  });
+  selectProject(location.hash === '#auto-video' ? 'auto' : 'colife');
 })();
