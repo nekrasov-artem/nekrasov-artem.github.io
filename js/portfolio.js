@@ -169,9 +169,12 @@
         img.loading = 'lazy';
         btn.append(img);
       }
-      const label = document.createElement('span');
-      label.textContent = item.title;
-      btn.append(label);
+      btn.setAttribute('aria-label', item.title);
+      if (project !== 'production') {
+        const label = document.createElement('span');
+        label.textContent = item.title;
+        btn.append(label);
+      }
       btn.addEventListener('click', () => selectItem(i, Boolean(localURL)));
       list.append(btn);
     });
@@ -192,6 +195,8 @@
     video.setAttribute('aria-label', item?.title || 'Видеоматериалы проекта');
     placeholder.hidden = valid;
     if (item?.poster) video.poster = item.poster; else video.removeAttribute('poster');
+    title.hidden = project === 'production';
+    description.hidden = project === 'production';
     title.textContent = item ? item.title : `${library[project]?.title || project} · материалы готовятся`;
     description.textContent = item?.description || 'Для этого проекта пока нет роликов.';
     play.disabled = !valid;
