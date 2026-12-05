@@ -94,6 +94,30 @@ window.PORTFOLIO_VIDEOS = {
             "type": "video/mp4"
           }
         ]
+      },
+      {
+        "id": "backstage-8913",
+        "title": "Бэкстейдж съёмки автомобиля · фрагмент 5",
+        "description": "Бэкстейдж автомобильной съёмки.",
+        "poster": "assets/img/video/backstage-8913-sdr.webp",
+        "sources": [
+          {
+            "src": "assets/video/backstage-8913-sdr.mp4",
+            "type": "video/mp4"
+          }
+        ]
+      },
+      {
+        "id": "backstage-8966",
+        "title": "Бэкстейдж съёмки автомобиля · фрагмент 6",
+        "description": "Бэкстейдж автомобильной съёмки.",
+        "poster": "assets/img/video/backstage-8966-sdr.webp",
+        "sources": [
+          {
+            "src": "assets/video/backstage-8966-sdr.mp4",
+            "type": "video/mp4"
+          }
+        ]
       }
     ]
   }
