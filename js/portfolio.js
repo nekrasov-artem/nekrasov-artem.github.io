@@ -211,6 +211,7 @@
   function selectProject(id) {
     if (!library[id]) return;
     project = id;
+    $('#production-context').hidden = id !== 'production';
     items = library[id].videos || [];
     $('.empty-project').textContent = library[id].title + '.';
     placeholder.style.background = id === 'colife' ? '#e0e5da' : id === 'production' ? '#aec5e7' : '';
