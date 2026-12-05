@@ -381,7 +381,7 @@
     );
   }));
   window.addEventListener('hashchange', () => {
-    if (location.hash === '#auto-video') selectProject('auto');
+    if (location.hash === '#auto-video') selectProject('production');
   });
-  selectProject(location.hash === '#auto-video' ? 'auto' : 'colife');
+  selectProject(location.hash === '#auto-video' ? 'production' : 'colife');
 })();

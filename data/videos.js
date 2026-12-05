@@ -45,45 +45,16 @@ window.PORTFOLIO_VIDEOS = {
     ]
   },
   "production": {
-    "title": "Продакшн",
-    "videos": [
-      {
-        "id": "camera-rig",
-        "title": "Камера на стабилизаторе",
-        "description": "Крупный план камеры у открытой двери автомобиля.",
-        "poster": "assets/img/video/camera-rig.webp",
-        "sources": [
-          {
-            "src": "assets/video/camera-rig.mp4",
-            "type": "video/mp4"
-          }
-        ]
-      },
-      {
-        "id": "monitor-set",
-        "title": "Контроль кадра",
-        "description": "Съёмка со стороны оператора. В кадре видны телефон и монитор камеры.",
-        "poster": "assets/img/video/monitor-set.webp",
-        "sources": [
-          {
-            "src": "assets/video/monitor-set.mp4",
-            "type": "video/mp4"
-          }
-        ]
-      }
-    ]
-  },
-  "auto": {
-    "title": "Автомобильная индустрия",
+    "title": "Автопродакшн",
     "videos": [
       {
         "id": "mercedes-set",
         "title": "Mercedes на площадке",
         "description": "Фронтальный план автомобиля перед съёмкой.",
-        "poster": "assets/img/video/mercedes-set.webp",
+        "poster": "assets/img/video/mercedes-set-sdr.webp",
         "sources": [
           {
-            "src": "assets/video/mercedes-set.mp4",
+            "src": "assets/video/mercedes-set-sdr.mp4",
             "type": "video/mp4"
           }
         ]
@@ -92,10 +63,10 @@ window.PORTFOLIO_VIDEOS = {
         "id": "presenter-set",
         "title": "Ведущий и автомобиль",
         "description": "Общий план с ведущим рядом с белым кроссовером.",
-        "poster": "assets/img/video/presenter-set.webp",
+        "poster": "assets/img/video/presenter-set-sdr.webp",
         "sources": [
           {
-            "src": "assets/video/presenter-set.mp4",
+            "src": "assets/video/presenter-set-sdr.mp4",
             "type": "video/mp4"
           }
         ]
@@ -104,10 +75,10 @@ window.PORTFOLIO_VIDEOS = {
         "id": "camera-rig",
         "title": "Камера на стабилизаторе",
         "description": "Крупный план камеры у открытой двери автомобиля.",
-        "poster": "assets/img/video/camera-rig.webp",
+        "poster": "assets/img/video/camera-rig-sdr.webp",
         "sources": [
           {
-            "src": "assets/video/camera-rig.mp4",
+            "src": "assets/video/camera-rig-sdr.mp4",
             "type": "video/mp4"
           }
         ]
@@ -116,10 +87,10 @@ window.PORTFOLIO_VIDEOS = {
         "id": "monitor-set",
         "title": "Контроль кадра",
         "description": "Съёмка со стороны оператора. В кадре видны телефон и монитор камеры.",
-        "poster": "assets/img/video/monitor-set.webp",
+        "poster": "assets/img/video/monitor-set-sdr.webp",
         "sources": [
           {
-            "src": "assets/video/monitor-set.mp4",
+            "src": "assets/video/monitor-set-sdr.mp4",
             "type": "video/mp4"
           }
         ]

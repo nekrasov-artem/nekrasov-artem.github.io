@@ -18,19 +18,43 @@ body { --bg: var(--sheet); --text: var(--ink); --muted:#56564e; --line:#c9c8bc; 
 }
 .resume-profile {
   display: grid;
-  grid-template-columns: clamp(110px, 11vw, 148px) minmax(0, 1fr);
-  gap: 20px clamp(24px, 3.5vw, 54px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) clamp(180px, 22vw, 278px);
+  grid-template-areas: "heading portrait" "summary portrait";
+  gap: 18px clamp(26px, 4vw, 60px);
+  align-items: center;
+}
+.profile-heading { grid-area: heading; align-self: end; }
+.profile-summary { grid-area: summary; align-self: start; }
+.portrait-composition {
+  grid-area: portrait;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1 / 1.12;
+  overflow: hidden;
+}
+.portrait-composition::before {
+  content: "";
+  position: absolute;
+  inset: 22% 0 0;
+  background-color: #4665a6;
+  background-image: repeating-linear-gradient(0deg, transparent 0 19px, #ffffff24 19px 20px);
+  clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%);
 }
 .profile-portrait {
-  grid-row: span 2;
+  position: absolute;
+  bottom: -12%;
+  left: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: 112%;
   object-fit: cover;
-  object-position: center 22%;
-  background: #deded5;
-  border: 1px solid #c0c1b7;
+  object-position: center top;
+  filter: drop-shadow(3px 0 0 #f6f2e3);
+  transform-origin: center bottom;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not(.no-motion) .profile-portrait { transition: transform .45s ease; }
+  html:not(.no-motion) .portrait-composition:hover .profile-portrait { transform: translateY(-2px) scale(1.028); }
 }
 .profile-heading h1 {
   margin: 0;
@@ -99,8 +123,12 @@ body { --bg: var(--sheet); --text: var(--ink); --muted:#56564e; --line:#c9c8bc; 
   body { width:97%; --pad:clamp(14px,4vw,26px); }
   .site-header { gap:9px; }
   .resume-cover { padding: 38px var(--pad) 22px; }
-  .resume-profile { grid-template-columns: clamp(68px, 15vw, 94px) minmax(0, 1fr); gap: 20px 15px; align-items: center; }
-  .profile-portrait { grid-row: auto; }
+  .resume-profile {
+    grid-template-columns: minmax(0, 1fr) clamp(90px, 26vw, 165px);
+    grid-template-areas: "heading portrait" "summary summary";
+    gap: 20px 12px;
+  }
+  .profile-heading { align-self: center; }
   .profile-heading h1 { font-size: clamp(32px, 6.3vw, 46px); }
   .profile-meta { font-size: 14px; margin-top: 6px; }
   .profile-summary { grid-column: 1 / -1; }
@@ -126,4 +154,33 @@ body { --bg: var(--sheet); --text: var(--ink); --muted:#56564e; --line:#c9c8bc; 
   .additional-projects,.skills-grid { grid-template-columns:minmax(0,1fr); }
   .project-overview h3 { font-size:clamp(38px,10vw,50px); }
   .compact-project summary { padding:14px; }
+}
+
+/* Full portrait thumbnails retain the titles and composition of vertical clips. */
+.showreel .video-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 14px;
+}
+.showreel .video-list button { min-width: 0; border-bottom: 0; padding: 0; gap: 10px; }
+.showreel .video-list img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  object-position: center;
+  background: #252620;
+  border: 1px solid #78796b;
+  border-radius: 6px;
+}
+.showreel .video-list button[aria-pressed="true"] img { outline: 3px solid #385792; outline-offset: 3px; }
+.showreel .video-list button > span { font-size: 14px; line-height: 1.45; }
+.project-picker .channel-link { display: inline-flex; align-items: center; min-height:44px; padding:8px 12px; border:1px solid #55584e; font-size:12px; background:#fffdf4; text-decoration:underline; text-underline-offset:3px; }
+.additional-projects { grid-template-columns: minmax(0, 1fr); }
+.compact-project--auto > summary { min-height: 300px; }
+.compact-project--auto .compact-cover { object-position:center 45%; }
+.skills-grid { grid-template-columns: minmax(0, 1fr); }
+.skill-lines { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap:35px; }
+@media (max-width:600px) {
+  .showreel .video-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .skill-lines { grid-template-columns: minmax(0,1fr); }
 }
