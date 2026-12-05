@@ -7,13 +7,13 @@ window.PORTFOLIO_VIDEOS = {
     "title": "Colife",
     "videos": [
       {
-        "id": "colife-live-guide",
-        "title": "Live in Colife · городская локация",
-        "description": "Фрагмент городского мини-гида. Брендовый контент Live in Colife.",
-        "poster": "assets/img/video/colife-live-guide.webp",
+        "id": "colife-patriki",
+        "title": "Live in Colife · Патриаршие пруды",
+        "description": "Уличное интервью на Патриарших прудах.",
+        "poster": "assets/img/video/colife-patriki.webp",
         "sources": [
           {
-            "src": "assets/video/colife-live-guide.mp4",
+            "src": "assets/video/colife-patriki.mp4",
             "type": "video/mp4"
           }
         ]

@@ -385,6 +385,28 @@
       {duration: 300, easing: 'ease-out'}
     );
   }));
+  const aiToggle = $('#ai-skill-toggle');
+  const aiDemo = $('#ai-skill-demo');
+  aiToggle.hidden = false;
+  function assemblePreview() {
+    cue(false);
+    if (motionOff()) return;
+    $$('.ai-miniature > *, .ai-page > *', aiDemo).forEach((piece, i) => {
+      piece.getAnimations().forEach(animation => animation.cancel());
+      piece.animate(
+        [{opacity: 0, transform: 'translateY(18px) rotate(-3deg) scale(.96)'}, {opacity: 1, transform: 'none'}],
+        {duration: 500, delay: i * 90, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)'}
+      );
+    });
+  }
+  aiToggle.addEventListener('click', () => {
+    aiDemo.hidden = !aiDemo.hidden;
+    aiToggle.setAttribute('aria-expanded', String(!aiDemo.hidden));
+    if (aiDemo.hidden) {
+      $$('.ai-miniature > *, .ai-page > *', aiDemo).forEach(piece => piece.getAnimations().forEach(animation => animation.cancel()));
+    } else assemblePreview();
+  });
+  $('#ai-replay').addEventListener('click', assemblePreview);
   window.addEventListener('hashchange', () => {
     if (location.hash === '#auto-video') selectProject('production');
   });
