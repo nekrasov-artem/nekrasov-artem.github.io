@@ -423,9 +423,19 @@
       animation.onfinish = animation.oncancel = () => piece.remove();
     }
   }
+  const crmPieces = $$('.crm-window, .crm-sidebar, .crm-task', aiDemo);
   aiToggle.addEventListener('click', () => {
     aiDemo.hidden = !aiDemo.hidden;
     aiToggle.setAttribute('aria-expanded', String(!aiDemo.hidden));
+    crmPieces.forEach(piece => piece.getAnimations().forEach(animation => animation.cancel()));
+    if (!aiDemo.hidden && !motionOff()) {
+      crmPieces.forEach((piece, i) => {
+        piece.animate(
+          [{opacity: 0, transform: 'translateY(16px) rotate(-3deg)'}, {opacity: 1, transform: 'none'}],
+          {duration: 500, delay: i * 90, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)'}
+        );
+      });
+    }
     throwPaperConfetti();
   });
   window.addEventListener('hashchange', () => {
