@@ -388,25 +388,45 @@
   const aiToggle = $('#ai-skill-toggle');
   const aiDemo = $('#ai-skill-demo');
   aiToggle.hidden = false;
-  function assemblePreview() {
+  const confettiLayer = document.createElement('div');
+  confettiLayer.className = 'paper-confetti-layer';
+  confettiLayer.setAttribute('aria-hidden', 'true');
+  document.body.append(confettiLayer);
+
+  function throwPaperConfetti() {
     cue(false);
     if (motionOff()) return;
-    $$('.ai-miniature > *, .ai-page > *', aiDemo).forEach((piece, i) => {
+    for (const piece of [...confettiLayer.children]) {
       piece.getAnimations().forEach(animation => animation.cancel());
-      piece.animate(
-        [{opacity: 0, transform: 'translateY(18px) rotate(-3deg) scale(.96)'}, {opacity: 1, transform: 'none'}],
-        {duration: 500, delay: i * 90, fill: 'backwards', easing: 'cubic-bezier(.2,.8,.2,1)'}
-      );
-    });
+    }
+    confettiLayer.replaceChildren();
+    const rect = aiToggle.getBoundingClientRect();
+    const originX = Math.max(24, Math.min(innerWidth - 24, rect.left + rect.width / 2));
+    const originY = Math.max(24, Math.min(innerHeight - 24, rect.top + rect.height / 2));
+    const colors = ['#f7cb50', '#bfe3cc', '#bdcffa', '#e7b9ce', '#44639d'];
+    for (let i = 0; i < 36; i++) {
+      const piece = document.createElement('i');
+      piece.style.left = originX + 'px';
+      piece.style.top = originY + 'px';
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.width = (7 + Math.random() * 7) + 'px';
+      piece.style.height = (10 + Math.random() * 9) + 'px';
+      confettiLayer.append(piece);
+      const drift = (Math.random() - .5) * Math.min(innerWidth, 750);
+      const rotation = (Math.random() - .5) * 900;
+      const animation = piece.animate([
+        {transform: 'translate(-50%, -50%) rotate(0deg)', opacity: 1},
+        {transform: `translate(${drift}px, ${-100 - Math.random() * 180}px) rotate(${rotation * .4}deg)`, opacity: 1, offset: .36},
+        {transform: `translate(${drift * 1.6}px, ${innerHeight - originY + 50}px) rotate(${rotation}deg)`, opacity: 0}
+      ], {duration: 1400 + Math.random() * 500, easing: 'cubic-bezier(.2,.5,.5,1)'});
+      animation.onfinish = animation.oncancel = () => piece.remove();
+    }
   }
   aiToggle.addEventListener('click', () => {
     aiDemo.hidden = !aiDemo.hidden;
     aiToggle.setAttribute('aria-expanded', String(!aiDemo.hidden));
-    if (aiDemo.hidden) {
-      $$('.ai-miniature > *, .ai-page > *', aiDemo).forEach(piece => piece.getAnimations().forEach(animation => animation.cancel()));
-    } else assemblePreview();
+    throwPaperConfetti();
   });
-  $('#ai-replay').addEventListener('click', assemblePreview);
   window.addEventListener('hashchange', () => {
     if (location.hash === '#auto-video') selectProject('production');
   });
