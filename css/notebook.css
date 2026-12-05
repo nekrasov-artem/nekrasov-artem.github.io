@@ -184,3 +184,6 @@ body { --bg: var(--sheet); --text: var(--ink); --muted:#56564e; --line:#c9c8bc; 
   .showreel .video-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .skill-lines { grid-template-columns: minmax(0,1fr); }
 }
+
+.project-overview > .ktm-instagram { display:table; margin-top:14px; }
+.project-picker .channel-link { max-width:100%; overflow-wrap:anywhere; }
