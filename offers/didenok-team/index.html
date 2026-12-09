@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="Четыре инициативные работы Артёма Некрасова для Didenok Team. Медиаплан, управление запуском, редакционная рубрика и автопродакшен.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="До публикации 24 часа · Артём Некрасов для Didenok Team">
+  <meta property="og:description" content="Четыре интерактивных кейса. Управление запуском, медиаплан, редакционная рубрика и автопродакшен.">
+  <meta property="og:url" content="https://nekrasov-artem.github.io/offers/didenok-team/">
+  <title>До публикации 24 часа — Артём Некрасов для Didenok Team</title>
+  <link rel="canonical" href="https://nekrasov-artem.github.io/offers/didenok-team/">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../data/videos.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top wrap">
+  <a class="wordmark" href="index.html" aria-label="Артём Некрасов, начало страницы"><span aria-hidden="true">АН</span> Артём Некрасов</a>
+  <nav aria-label="Работы">
+    <a href="#launch">Запуск</a><a href="#media-plan">Медиаплан</a><a href="#editorial">Редакция</a><a href="#auto">Продакшен</a>
+  </nav>
+  <a class="top-profile" href="#hr">Опыт и резюме <span aria-hidden="true">↗</span></a>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="page-title">
+    <div class="hero-copy">
+      <p class="label hero-label">Инициативная работа для Didenok Team</p>
+      <h1 id="page-title">До публикации<br><em>24 часа</em></h1>
+      <p class="hero-deck">Блогер подтвердил слот. Ролик готов. Клиент просит убрать обещание из финального монтажа. Как сохранить выход?</p>
+      <div class="hero-links"><a class="button primary" href="#decision">Принять решение <span aria-hidden="true">↘</span></a><a class="quiet-link" href="#hr">Посмотреть мой опыт</a></div>
+    </div>
+    <a href="#decision" class="dispatch" aria-label="Открыть входящую правку и варианты решения">
+      <div class="dispatch-bar"><span><i></i> Входящая правка</span><span>За 24 ч до выхода</span></div>
+      <div class="dispatch-card"><span>Клиент · 18:00</span><p>«Уберите “в два раза быстрее”. У нас нет замера, который это подтверждает».</p></div>
+      <div class="dispatch-rail"><span><i></i> Монтаж готов</span><span><i></i> Правка клиента</span><span><i></i> Выход завтра</span></div>
+      <div class="dispatch-foot"><span>Кампания онлайн-школы</span><span class="dispatch-arrow" aria-hidden="true">↘</span></div>
+    </a>
+  </section>
+
+  <section class="work launch wrap" id="launch" aria-labelledby="launch-title">
+    <div class="section-top"><p class="label">01 / Управление кампанией</p><p class="label muted">Учебные данные</p></div>
+    <div class="section-head"><h2 id="launch-title">Пульт запуска</h2><p>Новый монтаж нужно утвердить к 16:00. Слот блогера — в 18:00. Выбери решение и посмотри, сойдётся ли график.</p></div>
+    <div class="board" id="decision" data-reserve="60000">
+      <div class="board-top"><strong>Кампания / Открытый урок</strong><a href="#media-plan" data-open-plan="leads">Медиаплан «Регистрации» ↗</a></div>
+      <div class="launch-kpis" aria-label="Сводка по запуску">
+        <div><span>Выход</span><strong id="kpi-slot">Завтра, 18:00</strong></div>
+        <div><span>Резерв</span><strong id="kpi-reserve">60 000 ₽</strong></div>
+        <div><span>Следующий шаг</span><strong id="kpi-owner">Аккаунт · до 19:00</strong></div>
+      </div>
+      <div class="board-body">
+        <div class="decision-side">
+          <h3>Как действовать?</h3>
+          <div class="decision-options js-only" role="group" aria-label="Решение по правке">
+            <button type="button" data-choice="reserve" aria-pressed="false"><span>01</span> Выпустить резервную версию</button>
+            <button type="button" data-choice="revise" aria-pressed="false"><span>02</span> Перемонтировать и согласовать</button>
+            <button type="button" data-choice="move" aria-pressed="false"><span>03</span> Перенести выход</button>
+          </div>
+          <p class="decision-hint">R02 уже согласована. Осталось подтвердить формат у блогера.</p>
+          <div class="board-tools js-only"><button type="button" id="reset-launch" class="link-button">Сбросить выбор</button><button type="button" id="toggle-compare" class="link-button" aria-expanded="false" aria-controls="comparison">Сравнить решения</button></div>
+        </div>
+        <div class="result-side">
+          <div class="views js-only" role="group" aria-label="Версия плана"><button type="button" data-view="before" aria-pressed="true">До правки</button><button type="button" data-view="after" aria-pressed="false" disabled>После решения</button></div>
+
+          <article class="outcome" id="outcome-before" data-outcome="before" data-slot="Завтра, 18:00" data-spend="0" data-owner="Аккаунт · до 19:00">
+            <h3>Забронирован один выход</h3>
+            <ol class="timeline">
+              <li><time>Сегодня 18:00</time><strong>Правка клиента</strong><b>Получена</b></li>
+              <li><time>Завтра 16:00</time><strong>Согласовать файл</strong><b>Крайний срок</b></li>
+              <li><time>Завтра 18:00</time><strong>Слот блогера</strong><b>Забронирован</b></li>
+            </ol>
+          </article>
+
+          <article class="outcome" id="outcome-reserve" data-outcome="reserve" data-slot="Завтра, 18:00" data-spend="0" data-owner="Менеджер · до 19:00" data-risk="В эфире будет короткая версия">
+            <h3>Сохраняем слот, меняем файл</h3>
+            <ol class="timeline">
+              <li><time>Сегодня 19:00</time><strong>Подтвердить короткий формат</strong><b>Менеджер блогера</b></li>
+              <li><time>Завтра 16:00</time><strong>Зафиксировать замену на R02</strong><b>Аккаунт</b></li>
+              <li><time>Завтра 18:00</time><strong>Выпустить R02</strong><b>Слот сохраняется</b></li>
+            </ol>
+            <div class="client-note"><details><summary>Текст для клиента</summary><p id="status-reserve">Предлагаю сохранить завтрашний выход в 18:00 и поставить согласованную короткую версию R02. Спорной фразы в ней нет, ссылка на урок сохранена. Сегодня до 19:00 подтвердим у блогера короткий формат. Дополнительных расходов по этому варианту нет.</p></details><button type="button" class="copy js-only" data-copy="status-reserve">Копировать</button></div>
+          </article>
+
+          <article class="outcome" id="outcome-revise" data-outcome="revise" data-slot="Завтра, 18:00 условно" data-spend="18000" data-owner="Монтаж · до 12:00" data-risk="До 16:00 нужен письменный ответ">
+            <h3>Сохраняем сюжет под условием</h3>
+            <ol class="timeline">
+              <li><time>Завтра 12:00</time><strong>Отдать монтаж V03</strong><b>+18 000 ₽</b></li>
+              <li><time>Завтра 16:00</time><strong>Получить ответ по V03</strong><b>Крайний срок</b></li>
+              <li><time>Завтра 18:00</time><strong>Выпустить V03 или R02</strong><b>После согласования</b></li>
+            </ol>
+            <p class="timeline-note">Если к 16:00 нет ответа по V03, ставим подтверждённую R02 или переносим выход.</p>
+            <div class="client-note"><details><summary>Текст для клиента</summary><p id="status-revise">Слот завтра в 18:00 пока держим. К 12:00 пришлю V03 с заменой фразы и титров. Прошу письменно подтвердить файл до 16:00. На срочный монтаж закладываю 18 000 ₽ из резерва. При отсутствии ответа использую согласованную R02, если блогер подтвердит формат. Если R02 поставить нельзя, согласуем новую дату.</p></details><button type="button" class="copy js-only" data-copy="status-revise">Копировать</button></div>
+          </article>
+
+          <article class="outcome" id="outcome-move" data-outcome="move" data-slot="Новый слот не подтверждён" data-spend="24000" data-owner="Аккаунт · до 20:00" data-risk="Анонсы требуют обновления">
+            <h3>Снимаем завтрашний выход</h3>
+            <ol class="timeline">
+              <li><time>Сегодня 20:00</time><strong>Согласовать перенос</strong><b>До 24 000 ₽</b></li>
+              <li><time>Завтра 12:00</time><strong>Запросить новые слоты</strong><b>Менеджер блогера</b></li>
+              <li><time>После ответа</time><strong>Обновить анонсы</strong><b>Новый слот подтверждён</b></li>
+            </ol>
+            <p class="timeline-note">Обновляем анонсы после письменного подтверждения новой даты.</p>
+            <div class="client-note"><details><summary>Текст для клиента</summary><p id="status-move">Предлагаю снять завтрашний выход и завершить согласование материала. Завтра к 12:00 запрошу новые слоты и условия переноса. Пока держу до 24 000 ₽ в резерве, сумму подтвержу после ответа. Прошу согласовать снятие завтрашнего анонса. Новую дату сообщу после подтверждения блогера.</p></details><button type="button" class="copy js-only" data-copy="status-move">Копировать</button></div>
+          </article>
+          <div id="comparison" class="compare" hidden></div>
+          <p id="launch-live" role="status" class="sr-only"></p>
+        </div>
+      </div>
+    </div>
+    <details class="material"><summary>Моё решение и порядок согласования</summary><div class="material-body">
+      <p>Я бы сначала проверил, можно ли поставить R02. В ней сохранён переход на урок, а спорная фраза уже убрана. До 19:00 подтверждаю короткий формат у блогера. Если важный фрагмент сюжета обязательно сохранить, отдаю V03 в монтаж и заранее ставлю контрольную точку на 16:00.</p>
+      <p><strong>Что фиксирую.</strong> Версию файла, подтверждение клиента, формат у блогера, рабочую ссылку, условия размещения и дату. После публикации добавляю фактическое время выхода, ссылку и данные по метрике кампании, когда они появятся.</p>
+      <p class="muted">У переноса 24 000 ₽ удерживаются как возможный расход. Это учебная оценка резерва, а не оплаченная сумма.</p>
+    </div></details>
+    <p class="source"><a href="https://www.sostav.ru/publication/poslednyaya-reklama-v-instagram-kejs-yandeks-pej-i-didenok-team-78840.html">Отраслевой пример · как Didenok согласовал кампанию для «Яндекс Пэй» ↗</a></p>
+  </section>
+
+  <section class="work media" id="media-plan" aria-labelledby="media-title"><div class="wrap">
+    <div class="section-top"><p class="label">02 / Инфлюенс-маркетинг</p><p class="label muted">Учебные суммы</p></div>
+    <div class="section-head"><h2 id="media-title">Один бюджет.<br>Две задачи.</h2><p>Онлайн-школа запускает курс по ИИ. Сравни, как распределяются 600 000 ₽, если цель — охват или запись на урок.</p></div>
+    <div class="plan-shell">
+      <div class="plan-head">
+        <div class="plan-toggle js-only" role="group" aria-label="Цель медиаплана"><button type="button" data-plan-select="reach" aria-pressed="false">Охват</button><button type="button" data-plan-select="leads" aria-pressed="true">Регистрации</button></div>
+        <strong class="plan-cap">Лимит <span>600 000 ₽</span></strong>
+      </div>
+      <figure class="budget-chart" aria-labelledby="budget-title">
+        <figcaption id="budget-title">Куда идут деньги</figcaption>
+        <div class="budget-row" data-budget="reach"><strong>Охват</strong><div class="budget-bar" aria-hidden="true"><i style="--share:65"></i><i style="--share:16.667"></i><i style="--share:8.333"></i><i style="--share:10"></i></div></div>
+        <div class="budget-row" data-budget="leads"><strong>Регистрации</strong><div class="budget-bar" aria-hidden="true"><i style="--share:50"></i><i style="--share:20"></i><i style="--share:20"></i><i style="--share:10"></i></div></div>
+        <table class="budget-key"><thead><tr><th scope="col">Статья</th><th scope="col">Охват</th><th scope="col">Регистрации</th></tr></thead><tbody>
+          <tr><th scope="row"><i aria-hidden="true"></i> Размещения</th><td>390 000 ₽</td><td>300 000 ₽</td></tr>
+          <tr><th scope="row"><i aria-hidden="true"></i> Производство</th><td>100 000 ₽</td><td>120 000 ₽</td></tr>
+          <tr><th scope="row"><i aria-hidden="true"></i> Повторные касания</th><td>50 000 ₽</td><td>120 000 ₽</td></tr>
+          <tr><th scope="row"><i aria-hidden="true"></i> Резерв</th><td>60 000 ₽</td><td>60 000 ₽</td></tr>
+        </tbody></table>
+      </figure>
+      <div class="plan-panel" data-plan="reach">
+        <div class="plan-intro"><h3>Сначала знакомим с курсом</h3><div><p>Один большой эксперимент и два коротких формата.</p><span class="metric-pill">CPV · расходы на размещение / просмотры</span></div></div>
+        <div class="placements">
+          <details data-day="7"><summary><span>−7 дней</span><strong>Мамикс</strong><span>Интеграция в эксперимент</span><b>210 000 ₽</b></summary><p>Зритель видит одинаковый набор вводных и два способа собрать план. Беру механику наглядной проверки, характерную для его выпусков. До закупки уточню удержание на месте интеграции и соответствие взрослой аудитории. <a href="https://didenokteam.com/blogger/mamix">Профиль автора и пример эксперимента ↗</a></p></details>
+          <details data-day="5"><summary><span>−5 дней</span><strong>Влад Глент</strong><span>Короткий челлендж</span><b>110 000 ₽</b></summary><p>Два участника выбирают порядок действий из одного брифа. У формата есть понятный ход игры. Попросил бы распределение аудитории по возрасту до подтверждения размещения. <a href="https://t.me/s/vladglenttg?before=2559">Авторский канал с примерами челленджей ↗</a></p></details>
+          <details data-day="2"><summary><span>−2 дня</span><strong>Дима Журавлёв</strong><span>Комедийная интеграция</span><b>70 000 ₽</b></summary><p>Ведущий играет человека, который оставил всю вводную в голосовых. Шутка открывает сюжет, а готовый план отвечает на вопрос, что будет на уроке. <a href="https://www.sostav.ru/publication/kejs-t-biznes-i-didenok-team-82552.html">Пример рекламного ролика с автором ↗</a></p></details>
+        </div>
+      </div>
+      <div class="plan-panel" data-plan="leads">
+        <div class="plan-intro"><h3>Ведём на открытый урок</h3><div><p>Показываем рабочий пример и выделяем больше на повторные показы.</p><span class="metric-pill">CPL · затраты плана / подтверждённые регистрации</span></div></div>
+        <div class="placements">
+          <details data-day="6"><summary><span>−6 дней</span><strong>Даня Крастер</strong><span>Наглядная демонстрация</span><b>150 000 ₽</b></summary><p>У зрителя перед глазами исходная задача, попытка и проверка результата. Этот порядок естественен для DIY-разбора. <a href="https://rutube.ru/channel/29948193/">Публичные ролики автора ↗</a></p></details>
+          <details data-day="3"><summary><span>−3 дня</span><strong>Дима Журавлёв</strong><span>Скетч с переходом</span><b>80 000 ₽</b></summary><p>Потерянная договорённость из голосового сообщения становится началом скетча. Одна ссылка ведёт на урок, где зритель повторяет разбор. <a href="https://www.sostav.ru/publication/kejs-t-biznes-i-didenok-team-82552.html">Рекламный пример ↗</a></p></details>
+          <details data-day="1"><summary><span>−1 день</span><strong>Влад Глент</strong><span>Повторный короткий формат</span><b>70 000 ₽</b></summary><p>Один и тот же бриф получают два человека, а зритель угадывает, где пропала важная задача. Размещение имеет смысл после проверки возраста аудитории и прошлых переходов. <a href="https://t.me/s/vladglenttg?before=2559">Примеры в канале автора ↗</a></p></details>
+        </div>
+      </div>
+      <p class="plan-note">Авторы и примеры реальные. Ставки и планы условные.</p>
+      <p id="plan-live" class="sr-only" role="status"></p>
+    </div>
+    <details class="material"><summary>Бриф и сценарий интеграции для Дани Крастера</summary><div class="material-body" id="media-script">
+      <p><strong>Задача.</strong> Найти регистрации на открытый урок среди взрослых специалистов, у которых проектные вводные приходят кусками. Формат — авторская демонстрация на 45 секунд. В исходнике только вымышленные имена и сведения. На выходе зритель видит таблицу с задачей, ответственным и сроком.</p>
+      <ol class="script-lines">
+        <li><b>0–6 сек.</b> В кадре лист с перепиской. «В пятницу сдаём проект. Можете найти в этих сообщениях, кто должен отдать обложку?»</li>
+        <li><b>6–19 сек.</b> Ведущий превращает условную переписку в таблицу через ИИ. В первой версии напротив обложки появляется имя человека, которого в сообщениях никто не назначал.</li>
+        <li><b>19–33 сек.</b> «Стоп. Он присутствовал в чате, но задачу ему никто не давал». Ведущий просит сослаться на конкретные сообщения. В строке появляется «ответственного надо назначить».</li>
+        <li><b>33–45 сек.</b> «На открытом уроке возьмём такой же бриф, соберём план и проверим, где он приврал. Ссылка на регистрацию под видео».</li>
+      </ol>
+      <p><strong>Перед выходом.</strong> Проверить срок и факт доступности урока, место ссылки, маркировку, финальный файл и метку конкретного автора. После выхода сверить размещение и регистрации по размеченной ссылке. В отчёте считать одну подтверждённую регистрацию на человека.</p>
+      <button class="copy js-only" type="button" data-copy="media-script">Копировать бриф и сценарий</button>
+    </div></details>
+    <p class="source"><a href="https://adindex.ru/case/2025/03/31/332242.phtml">Отраслевой пример · интеграции Didenok для «Самоката» ↗</a></p>
+  </div></section>
+
+  <section class="work editorial wrap" id="editorial" aria-labelledby="editorial-title">
+    <div class="section-top"><p class="label">03 / Telegram и редакция</p><p class="label muted">Пилот рубрики</p></div>
+    <div class="section-head"><h2 id="editorial-title">Что бы вы<br>согласовали?</h2><p>Два выпуска для канала агентства. В каждом можно выбрать монтаж и сравнить своё решение с моим.</p></div>
+    <div class="editorial-switch js-only" role="group" aria-label="Выпуск рубрики"><button type="button" data-episode-select="one" aria-pressed="true">1. Шоу уже снято</button><button type="button" data-episode-select="two" aria-pressed="false">2. Зритель начал с клипа</button></div>
+    <article class="episode" data-episode="one">
+      <div class="episode-cover"><span>Выпуск 01</span><b>Шоу уже<br>снято.</b><span>Есть один слот под интеграцию</span></div>
+      <div class="episode-content" id="episode-one-copy">
+        <h3>Выпуск уже снят. Где поставить промокод?</h3>
+        <p>Шоу завтра в эфире, переснять сцену нельзя. Промокод должен читаться на телефоне.</p>
+        <div class="edit-options" aria-label="Два варианта монтажа">
+          <div class="edit-flow" data-flow="a"><b>А</b><span>Шутка</span><span>Реакция гостей</span><strong>Промокод на стоп-кадре</strong></div>
+          <div class="edit-flow" data-flow="b"><b>Б</b><span>Шутка</span><span>Реакция гостей</span><strong>Промокод на перебивке</strong></div>
+        </div>
+        <details class="edit-detail"><summary>Полный бриф и варианты</summary><p><strong>А.</strong> Взять паузу после шутки и реакции, остановить кадр, сделать открытку с промокодом и добавить короткое голосовое ведущего.</p><p><strong>Б.</strong> Вывести промокод на соседней перебивке после шутки. Оставить реакцию гостей и темп выпуска.</p></details>
+        <div class="vote js-only" role="group" aria-label="Решение для выпуска 1"><button type="button" data-vote="a" aria-pressed="false">Выбираю А</button><button type="button" data-vote="b" aria-pressed="false">Выбираю Б</button></div>
+        <details class="editorial-answer"><summary>Разбор редакции</summary><div><p data-reply="a"><strong>Про вариант А.</strong> Код получает отдельный момент. Если застопорить шутку до реакции гостей, можно испортить панч. Я бы взял стоп-кадр после реакции, заказал одну короткую фразу и проверил читабельность кода на телефоне.</p><p data-reply="b"><strong>Про вариант Б.</strong> Подходит, когда зрителю важен непрерывный диалог. Код легче пропустить, если перебивка короткая. Нужен замер времени на чтение и второй способ найти код под выпуском.</p><p>Мой выбор — А при наличии голоса ведущего и сильной паузы после шутки. При жёстком запрете на остановку кадра выбрал бы Б.</p></div></details>
+        <button type="button" class="copy js-only" data-copy="episode-one-copy">Копировать выпуск 1</button>
+      </div>
+    </article>
+    <article class="episode episode-two" data-episode="two">
+      <div class="episode-cover"><span>Выпуск 02</span><b>Зритель начал<br>с клипа.</b><span>И впервые видит героя</span></div>
+      <div class="episode-content" id="episode-two-copy">
+        <h3>Клип увидели раньше сериала. Он всё ещё работает?</h3>
+        <p>Один сюжет выходит в трёх форматах. Часть зрителей начнёт с клипа.</p>
+        <div class="edit-options" aria-label="Два варианта монтажа">
+          <div class="edit-flow" data-flow="a"><b>А</b><span>Клип</span><span>Своя развязка</span><strong>В серии новый повод смотреть</strong></div>
+          <div class="edit-flow" data-flow="b"><b>Б</b><span>Клип</span><span>Обрыв на интриге</span><strong>Развязка в серии</strong></div>
+        </div>
+        <details class="edit-detail"><summary>Полный бриф и варианты</summary><p><strong>А.</strong> Клип с понятной завязкой и собственной шуткой. В серии зритель узнаёт, чем ещё герой удивил остальных.</p><p><strong>Б.</strong> Клип заканчивается до развязки и ведёт на серию. Пост коротко напоминает, о чём история, и даёт ту же ссылку.</p></details>
+        <div class="vote js-only" role="group" aria-label="Решение для выпуска 2"><button type="button" data-vote="a" aria-pressed="false">Выбираю А</button><button type="button" data-vote="b" aria-pressed="false">Выбираю Б</button></div>
+        <details class="editorial-answer"><summary>Разбор редакции</summary><div><p data-reply="a"><strong>Про вариант А.</strong> Человек, который видел один клип, всё равно получает историю с финалом. От серии нужен второй, более сильный повод смотреть дальше. Иначе клип уже расскажет лучшее.</p><p data-reply="b"><strong>Про вариант Б.</strong> Переход на серию становится главным действием. Проверьте, понимает ли зритель ставку без знакомства с героем, и доступна ли ссылка с площадки в один шаг.</p><p>Для холодной аудитории я согласую А. Для зрителей, которые уже смотрят сериал, протестирую Б и посмотрю переходы на полный выпуск.</p></div></details>
+        <button type="button" class="copy js-only" data-copy="episode-two-copy">Копировать выпуск 2</button>
+      </div>
+    </article>
+    <details class="material"><summary>Сценарий короткого выпуска и календарь</summary><div class="material-body">
+      <h3>Вертикальный выпуск · 26 секунд</h3>
+      <ol class="script-lines"><li><b>0–4 сек.</b> Ведущий смотрит на готовый таймлайн. «Шоу снято. Клиент просит добавить промокод. Куда ставим?»</li><li><b>4–12 сек.</b> Два коротких монтажа на экране. В одном стоп после шутки, в другом код на перебивке. Подпись крупными буквами даёт понять разницу без звука.</li><li><b>12–20 сек.</b> «На этом кадре код читается, а вот здесь перебивка съедает его за секунду. Сейчас выбрал бы первый монтаж».</li><li><b>20–26 сек.</b> «Какой согласовали бы вы? Оба варианта и разбор в Telegram».</li></ol>
+      <div class="schedule-list"><div><b>Неделя 1 · Вт</b><span>Пост «Шоу уже снято» и опрос. Редактор публикует текст и собирает вопросы.</span></div><div><b>Неделя 1 · Чт</b><span>Разбор первого выпуска. Редактор фиксирует голоса и просмотры за 48 часов, продюсер передаёт сценарий короткой версии.</span></div><div><b>Неделя 2 · Вт</b><span>Пост «Зритель начал с клипа». Редактор публикует версии и новое голосование.</span></div><div><b>Неделя 2 · Чт</b><span>Разбор второго выпуска. Сравниваем голоса на 100 просмотров и отмечаем, какой вопрос люди обсуждали.</span></div></div>
+    </div></details>
+    <p class="source"><a href="https://didenokteam.com/cases/fishka">Кейс «Фишка» ↗</a> <a href="https://t.me/s/didenokteam?q=%23%D0%BA%D0%B5%D0%B9%D1%81DT">Рубрика агентства #кейсDT ↗</a></p>
+  </section>
+
+  <section class="work auto" id="auto" aria-labelledby="auto-title"><div class="wrap">
+    <div class="section-top"><p class="label">04 / Автопродакшен</p><p class="label muted">Концепция ролика</p></div>
+    <div class="section-head"><h2 id="auto-title">Два похожих авто.<br>Почему одно дешевле?</h2><p>Идея ролика для сервиса проверки автомобилей. Ведущий выбирает, на какой осмотр поехать первым. У него две карточки из объявлений и разница в цене 260&nbsp;000&nbsp;₽.</p></div>
+    <div class="showroom" id="showroom">
+      <div class="showroom-head">
+        <h3>Какую посмотрели бы первой?</h3>
+        <p>Вымышленные объявления. Изображения сгенерированы для питча.</p>
+      </div>
+      <div class="listings" role="group" aria-label="Два объявления об автомобилях">
+        <article class="listing" id="listing-a">
+          <div class="listing-photo"><img src="assets/listing-a.webp" width="1024" height="768" loading="lazy" alt="Светло-серый седан на парковке у сервиса, вид спереди"><span aria-hidden="true">А</span></div>
+          <div class="listing-info"><div><h4>Авто А</h4><p>2021 · 81&nbsp;400&nbsp;км</p></div><b>2&nbsp;190&nbsp;000&nbsp;₽</b></div>
+          <button type="button" class="listing-choice js-only" data-car="a" aria-controls="car-result" aria-pressed="false">Проверить авто А <span aria-hidden="true">↘</span></button>
+        </article>
+        <article class="listing" id="listing-b">
+          <div class="listing-photo"><img src="assets/listing-b.webp" width="1024" height="768" loading="lazy" alt="Тёмно-серый седан у кирпичного здания, вид сзади"><span aria-hidden="true">Б</span></div>
+          <div class="listing-info"><div><h4>Авто Б</h4><p>2021 · 79&nbsp;200&nbsp;км</p></div><b>2&nbsp;450&nbsp;000&nbsp;₽</b></div>
+          <button type="button" class="listing-choice js-only" data-car="b" aria-controls="car-result" aria-pressed="false">Проверить авто Б <span aria-hidden="true">↘</span></button>
+        </article>
+      </div>
+      <p class="car-response js-only" id="car-response" hidden></p>
+      <details class="car-report" id="car-result" open>
+        <summary>Сверить объявления с отчётами</summary>
+        <div class="car-history">
+          <article id="history-a"><p class="label">Авто А · фрагмент учебного отчёта</p><h4>Был кузовной ремонт</h4><dl><div><dt>В объявлении</dt><dd>О ремонте ничего не сказано.</dd></div><div><dt>В истории</dt><dd>2024 год. Замена переднего бампера и левой фары. Сметы нет.</dd></div></dl><p><strong>Что я спрошу.</strong> Есть ли фото повреждений и заказ-наряд? Можно ли проверить переднюю часть и системы безопасности в сервисе?</p></article>
+          <article id="history-b"><p class="label">Авто Б · фрагмент учебного отчёта</p><h4>Год без записей о ТО</h4><dl><div><dt>В объявлении</dt><dd>Продавец пишет, что обслуживал машину регулярно.</dd></div><div><dt>В истории</dt><dd>Записей о ДТП нет. Есть два ТО, за 2024 год данных нет.</dd></div></dl><p><strong>Что я спрошу.</strong> У кого обслуживали машину в 2024 году? Есть ли подтверждение пробега и чеки?</p></article>
+        </div>
+      </details>
+      <p id="car-live" class="sr-only" role="status"></p>
+    </div>
+    <details class="material"><summary>Основной ролик · сценарий на 54 секунды</summary><div class="material-body">
+      <ol class="script-lines">
+        <li><b>0–5 сек.</b> Два объявления на экране. Ведущий: «Один год выпуска, почти одинаковый пробег. Вот эта дешевле на 260 тысяч. Куда едем?»</li>
+        <li><b>5–13 сек.</b> Два общих плана и крупные детали. Ведущий берёт ключ А. «Я бы сначала посмотрел ту, что дешевле».</li>
+        <li><b>13–26 сек.</b> Карточка А сменяется выпиской о замене фары и бампера. «В объявлении об этом ни слова. Попрошу смету и фото до ремонта. Потом проверю на подъёмнике».</li>
+        <li><b>26–39 сек.</b> В карточке Б открывается промежуток между ТО. «Здесь нет записи за год. Спрошу, где обслуживалась машина, и попрошу чеки».</li>
+        <li><b>39–54 сек.</b> Ведущий откладывает ключ А и пишет продавцу Б. «Сначала уточню про обслуживание. Если с документами всё в порядке, договорюсь об осмотре. Вот куда смотреть в отчёте». Титр «Открыть пример».</li>
+      </ol>
+    </div></details>
+    <details class="material"><summary>Два коротких сценария и съёмочная смена</summary><div class="material-body">
+      <h3>«Что я спрошу у продавца» · 18 секунд</h3><p><strong>0–4 сек.</strong> Ключ А и ценник. «Минус 260 тысяч». <strong>4–11 сек.</strong> Крупный план трёх строк отчёта. «Что меняли? Где смета? Проверили подушки?» <strong>11–18 сек.</strong> Ведущий записывает вопросы в заметки. «Вот с чем я поеду на осмотр». Титр «Пример отчёта».</p>
+      <h3>«У какой больше вопросов?» · 15 секунд</h3><p><strong>0–4 сек.</strong> Обе машины, одинаковый ракурс. «У какой больше вопросов?» <strong>4–10 сек.</strong> Слева запись о ремонте, справа пробел в обслуживании. Ведущий выделяет строки пальцем. <strong>10–15 сек.</strong> «По каждой есть что проверить. Открой обе истории».</p>
+      <h3>План смены</h3>
+      <div class="schedule-list"><div><b>09:00–10:00</b><span>Свет, звук, разметка парковки и одинакового ракурса. Продюсер подтверждает машины, оператор отмечает точку камеры.</span></div><div><b>10:00–12:00</b><span>Общие планы двух машин, парные проходы ведущего, варианты первого кадра. Камеру фиксируем между дублями.</span></div><div><b>12:30–14:00</b><span>Ключи, ценники, реакции, предметные кадры. Интерфейс отчёта пишем отдельным экранным захватом.</span></div><div><b>14:00–16:00</b><span>Два вертикальных сценария, финалы и резерв на повторы. При дожде переносим общий план в крытую зону и сохраняем расстановку.</span></div></div>
+      <p><strong>Состав.</strong> Продюсер, ведущий, оператор, ассистент по свету, звук. Перед съёмкой фиксируем разрешение локации и проверяем, что в кадре нет читаемых номеров.</p>
+    </div></details>
+    <div class="backstage" id="backstage"><div><h3>Реальные бэкстейджи моих съёмок</h3><p>Делал полный продакшен для салона люксовых автомобилей и частных автопригонщиков.</p></div><div class="backstage-shots">
+      <a href="../../assets/video/mercedes-set-sdr.mp4" data-backstage="mercedes-set" aria-label="Смотреть бэкстейдж с автомобилем на площадке"><img src="../../assets/img/video/mercedes-set-sdr.webp" loading="lazy" alt=""><span aria-hidden="true">▶</span></a>
+      <a href="../../assets/video/presenter-set-sdr.mp4" data-backstage="presenter-set" aria-label="Смотреть бэкстейдж с ведущим у автомобиля"><img src="../../assets/img/video/presenter-set-sdr.webp" loading="lazy" alt=""><span aria-hidden="true">▶</span></a>
+      <a href="../../assets/video/camera-rig-sdr.mp4" data-backstage="camera-rig" aria-label="Смотреть бэкстейдж с операторской камерой"><img src="../../assets/img/video/camera-rig-sdr.webp" loading="lazy" alt=""><span aria-hidden="true">▶</span></a>
+    </div></div>
+    <dialog class="backstage-player" id="backstage-player" aria-labelledby="backstage-title">
+      <header><h4 id="backstage-title">Бэкстейдж съёмки</h4><form method="dialog"><button type="submit" autofocus>Закрыть</button></form></header>
+      <video id="backstage-video" controls playsinline preload="none" aria-describedby="backstage-description"></video>
+      <p class="backstage-description" id="backstage-description"></p>
+      <p class="backstage-status" id="backstage-status" role="status" hidden></p>
+      <a class="backstage-download" id="backstage-download" download>Скачать MP4</a>
+    </dialog>
+    <p class="source"><a href="https://didenokteam.com/cases/ingosstrakh">Отраслевой пример · «Ингосстрах» и автоспорт ↗</a></p>
+  </div></section>
+
+  <section class="work profile wrap" id="hr" aria-labelledby="about-title">
+    <div class="section-top"><p class="label">Для HR и команды</p></div>
+    <div class="profile-grid">
+      <div><h2 id="about-title">Артём<br>Некрасов</h2><p class="profile-intro">Контент-маркетолог и основатель Keys To Moscow. Собираю редакции, организую съёмки и связываю выпуск контента с результатом.</p><div class="profile-links"><a class="button primary" href="../../assets/cv/Artem_Nekrasov_CV_RU.pdf">Резюме PDF</a><a class="quiet-link" href="../../index.html">Моё портфолио</a></div></div>
+      <div class="profile-credentials">
+        <div><b>11 человек</b><p>Собрал команду Keys To Moscow и выстроил работу от сценария до выпуска. Для команды делал внутренние CRM.</p></div>
+        <div><b>30,1 млн / 629</b><p>Органические просмотры и квалифицированные лиды в Colife. Работал с контентом трёх суббрендов.</p></div>
+        <div><b>Полный продакшен</b><p>Автосъёмки для салона люксовых авто и частных автопригонщиков.</p></div>
+      </div>
+    </div>
+    <nav class="work-index" aria-label="Работы для HR"><a href="#launch">Пульт запуска ↗</a><a href="#media-plan">Медиаплан ↗</a><a href="#editorial">Редакция ↗</a><a href="#auto">Автопродакшен ↗</a></nav>
+  </section>
+</main>
+<footer class="bottom"><div class="wrap"><div><strong>Артём Некрасов</strong><p>Инициативная работа для Didenok Team. Кампания и её показатели демонстрационные.</p></div><div><a href="https://t.me/artyom_nekrasov">@artyom_nekrasov</a><a href="mailto:artem.nekras@mail.ru">artem.nekras@mail.ru</a><button type="button" class="motion-control js-only" id="motion-control" aria-pressed="false">Уменьшить движение</button></div></div></footer>
+<p id="copy-live" class="sr-only" role="status"></p>
+</body>
+</html>
