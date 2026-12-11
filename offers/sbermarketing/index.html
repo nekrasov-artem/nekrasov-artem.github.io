@@ -5,27 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f5f4ee">
-  <meta name="description" content="Пилот для СберМаркетинга. Интерактивная диагностика медиамикса после выпуска MEDIA MIX 72 и план проверки на подходящих обращениях.">
-  <title>Из MEDIA MIX в клиентские брифы · Артём Некрасов</title>
+  <meta name="description" content="Пилот для СберМаркетинга на примере MEDIA MIX 72. Разбор рекламных показателей на учебных данных, пример входящего запроса и план проверки.">
+  <title>Когда дешёвые заявки не дают продаж · Пилот для СберМаркетинга</title>
   <link rel="canonical" href="https://nekrasov-artem.github.io/offers/sbermarketing/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Из MEDIA MIX в клиентские брифы">
-  <meta property="og:description" content="Прототип диагностики медиамикса и план пилота для СберМаркетинга.">
+  <meta property="og:title" content="Когда дешёвые заявки не дают продаж">
+  <meta property="og:description" content="От темы MEDIA MIX 72 до запроса в агентство. Интерактивный пилот Артёма Некрасова.">
   <meta property="og:url" content="https://nekrasov-artem.github.io/offers/sbermarketing/">
   <meta property="og:image" content="https://nekrasov-artem.github.io/offers/sbermarketing/assets/share.webp">
   <link rel="icon" href="../../assets/favicon.svg">
-  <link rel="stylesheet" href="style.css?v=motion2">
+  <link rel="stylesheet" href="style.css?v=case1">
   <link rel="stylesheet" href="../../css/offer-navigation.css">
   <script src="../../js/offer-navigation.js" async blocking="render"></script>
-  <script src="journey.js?v=motion2" defer></script>
-  <script src="quiz.js?v=motion2" defer></script>
+  <script src="journey.js?v=case1" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">К содержанию</a>
   <header class="topbar wrap">
     <a class="identity" href="#author"><span class="identity-mark" aria-hidden="true">ан</span><strong>Артём Некрасов</strong></a>
     <nav aria-label="Разделы предложения">
-      <a href="#diagnostic">Демо</a>
+      <a href="#diagnostic" data-open="analysis">Разбор</a>
       <a href="#pilot">План теста</a>
       <a class="nav-contact" href="#contact">Связаться <span aria-hidden="true">↗</span></a>
     </nav>
@@ -33,110 +32,137 @@
 
   <main id="content">
     <section class="hero wrap" aria-labelledby="page-title">
-      <p class="hero-label">Пилот для СберМаркетинга</p>
-      <h1 id="page-title">Из MEDIA MIX<br>в клиентские брифы</h1>
-      <div class="deck" role="group" aria-label="Три шага от выпуска до брифа">
-        <div class="deck-card deck-extra deck-extra-left" aria-hidden="true">
-          <span>MEDIA MIX</span><strong>72</strong><span>Как бренды распределяют бюджет</span>
+      <div class="hero-text">
+        <p class="eyebrow">Пилот для СберМаркетинга <span>·</span> MEDIA MIX 72</p>
+        <h1 id="page-title">Заявки дешевеют.<br>А продажи?</h1>
+        <p class="hero-copy">Предлагаю добавить к выпуску интерактивный разбор. Зритель увидит, что проверить в своей рекламе, и сможет передать команде СберМаркетинга конкретную задачу.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#diagnostic" data-open="analysis" data-flight="hero">Посмотреть разбор <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#agency-request" data-open="request">Какой запрос получит команда</a>
         </div>
-        <a class="deck-card deck-step step-episode" href="#diagnostic" data-open-stage="episode">
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-visual">
           <img src="assets/episode.webp" alt="" width="504" height="760" fetchpriority="high">
-          <span class="deck-caption"><span>01</span> Выпуск</span>
-        </a>
-        <a class="deck-card deck-step step-diagnosis" href="#diagnostic" data-open-stage="diagnosis">
-          <img src="assets/diagnosis.webp" alt="" width="504" height="760" fetchpriority="high">
-          <span class="deck-caption"><span>02</span> Диагностика</span>
-        </a>
-        <a class="deck-card deck-step step-brief" href="#diagnostic" data-open-stage="brief">
-          <img src="assets/brief.webp" alt="" width="504" height="760" fetchpriority="high">
-          <span class="deck-caption"><span>03</span> Бриф</span>
-        </a>
-        <div class="deck-card deck-extra deck-extra-right" aria-hidden="true">
-          <span>Что проверяем</span><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div><strong>А / Б</strong>
+          <div class="cover-fade" aria-hidden="true"></div>
+          <div class="cover-heading" aria-hidden="true"><span>MEDIA MIX</span><strong>72</strong></div>
+          <div class="signal" data-hero-signal><span>Учебный пример</span><strong>Заявка −20%</strong></div>
         </div>
-      </div>
-      <p class="hero-copy">После выпуска зритель отвечает на четыре вопроса, получает рекомендации и сам решает, передавать ли бриф команде СберМаркетинга.</p>
-      <div class="hero-actions">
-        <a class="button primary" href="#diagnostic" data-open-stage="diagnosis">Пройти диагностику <span aria-hidden="true">↘</span></a>
-        <a class="text-link" href="#pilot">Посмотреть план теста</a>
-      </div>
+        <figcaption><a class="text-link" href="https://sbermarketing.ru/mediamix/kak-brendy-raspredelyali-reklamnye-byudzhety-v-2026-godu--v-media-mix-72" target="_blank" rel="noopener">Оригинальный выпуск MEDIA MIX 72 <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
     </section>
 
-    <section class="demo-section" aria-labelledby="demo-heading">
-      <div class="wrap demo-layout">
-        <div class="demo-story">
-          <p class="section-label"><span>01</span> Прототип</p>
-          <h2 id="demo-heading">Что увидит зритель</h2>
-          <p>В MEDIA MIX 72 обсуждают риск оценивать рекламу по цене заявки. Зрителю, который узнал свою ситуацию, можно сразу предложить короткую проверку его медиамикса.</p>
-          <a class="text-link" href="https://sbermarketing.ru/mediamix/kak-brendy-raspredelyali-reklamnye-byudzhety-v-2026-godu--v-media-mix-72" target="_blank" rel="noopener">Оригинальный выпуск MEDIA MIX 72 <span aria-hidden="true">↗</span></a>
-          <blockquote><p>Заявки стали дешевле, а заказов столько же? Проверьте медиамикс за четыре вопроса.</p><footer>Пример ссылки под выпуском</footer></blockquote>
+    <section class="case-section" aria-labelledby="case-title">
+      <div class="wrap">
+        <div class="case-intro">
+          <h2 id="case-title">Один рекламный бюджет. Два вывода.</h2>
+          <p>Интернет-магазин товаров для дома сравнивает два равных периода. Расходы одинаковые, заявок стало больше, а заказов меньше. Все числа в примере условные.</p>
         </div>
-        <section class="journey" id="diagnostic" tabindex="-1" aria-labelledby="journey-title">
-          <div class="demo-top"><div class="demo-heading"><div class="stage-art" aria-hidden="true" data-art="brief"></div><h3 id="journey-title">Путь зрителя</h3></div><span class="demo-label">Интерактивное демо</span></div>
-          <div class="journey-tabs" role="tablist" aria-label="Шаги от выпуска до брифа">
-            <button type="button" role="tab" id="tab-episode" aria-controls="stage-episode" aria-selected="false" tabindex="-1" data-stage="episode"><span>01</span> Выпуск</button>
-            <button type="button" role="tab" id="tab-diagnosis" aria-controls="stage-diagnosis" aria-selected="false" tabindex="-1" data-stage="diagnosis"><span>02</span> Диагностика</button>
-            <button type="button" role="tab" id="tab-brief" aria-controls="stage-brief" aria-selected="true" data-stage="brief"><span>03</span> Бриф</button>
+        <div class="journey" id="diagnostic">
+          <div class="journey-tabs" role="tablist" aria-label="Шаги учебного разбора" hidden>
+            <button type="button" role="tab" id="tab-analysis" aria-controls="case-analysis" aria-selected="true" data-stage="analysis"><span>01</span> Разбор данных</button>
+            <button type="button" role="tab" id="tab-request" aria-controls="agency-request" aria-selected="false" tabindex="-1" data-stage="request"><span>02</span> Запрос в агентство</button>
           </div>
-          <section class="journey-panel episode" id="stage-episode" role="tabpanel" aria-labelledby="tab-episode" hidden>
-            <div class="episode-visual"><span>MEDIA MIX</span><strong aria-hidden="true">72</strong><span>Рекламные бюджеты</span></div>
-            <div><h3>Заявки дешевеют. А продажи?</h3><p>Зритель открывает диагностику по ссылке из описания выпуска, поста или карточки на сайте.</p><button class="button strong" type="button" data-open-stage="diagnosis">Перейти к диагностике</button></div>
-          </section>
-          <section class="journey-panel" id="stage-diagnosis" role="tabpanel" aria-labelledby="tab-diagnosis" hidden>
-            <p class="demo-note">Ответы остаются в вашем браузере.</p>
-            <div class="quiz" id="quiz" hidden></div>
-          </section>
-          <section class="journey-panel" id="stage-brief" role="tabpanel" aria-labelledby="tab-brief">
-            <div class="brief-card">
-              <div class="brief-card-top"><span>Что увидит агентство</span><span class="sample-tag" id="brief-example-label">Пример</span></div>
-              <h3 id="journey-brief-title">Клиентский бриф</h3>
-              <dl class="brief-summary" id="journey-brief-fields">
-                <div><dt>Ситуация</dt><dd>Заявки дешевеют, заказов столько же</dd></div>
-                <div><dt>Каналы</dt><dd>Несколько каналов сразу</dd></div>
-                <div><dt>Данные</dt><dd>Видно, какие заявки стали заказами</dd></div>
-                <div><dt>Срок решения</dt><dd>В ближайший месяц</dd></div>
-              </dl>
+
+          <section class="scene" id="case-analysis" data-panel="analysis" aria-labelledby="analysis-title">
+            <div class="analysis-grid">
+              <div class="data-card">
+                <div class="data-heading">
+                  <h3 id="analysis-title">Сколько стоит заявка и заказ</h3>
+                  <div class="signal" data-analysis-signal><span>За тот же бюджет</span><strong>Заявка −20%</strong></div>
+                </div>
+                <div class="metric-controls" role="group" aria-label="Показатель на графике" hidden>
+                  <button type="button" aria-pressed="true" data-metric="lead">Цена заявки</button>
+                  <button type="button" aria-pressed="false" data-metric="order">Цена заказа</button>
+                </div>
+                <div class="data-chart" hidden>
+                  <div class="chart-row"><span>Период 1</span><div class="bar-track" aria-hidden="true"><i></i></div><strong data-before></strong></div>
+                  <div class="chart-row"><span>Период 2</span><div class="bar-track" aria-hidden="true"><i></i></div><strong data-after></strong></div>
+                  <p class="chart-note">Шкала меняется при выборе показателя.</p>
+                  <p class="sr-only" data-chart-status aria-live="polite"></p>
+                </div>
+                <details open class="data-details">
+                  <summary>Все данные примера</summary>
+                  <table>
+                    <caption class="sr-only">Показатели двух равных периодов</caption>
+                    <thead><tr><th scope="col">Показатель</th><th scope="col">Период 1</th><th scope="col">Период 2</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Расходы</th><td>300 000&nbsp;₽</td><td>300 000&nbsp;₽</td></tr>
+                      <tr><th scope="row">Заявки</th><td>600</td><td>750</td></tr>
+                      <tr><th scope="row">Заказы</th><td>60</td><td>45</td></tr>
+                      <tr><th scope="row">Цена заявки</th><td>500&nbsp;₽</td><td>400&nbsp;₽</td></tr>
+                      <tr><th scope="row">Цена заказа</th><td>5 000&nbsp;₽</td><td>≈6 667&nbsp;₽</td></tr>
+                      <tr><th scope="row">Из заявки в заказ</th><td>10%</td><td>6%</td></tr>
+                    </tbody>
+                  </table>
+                </details>
+              </div>
+
+              <aside class="insight" aria-labelledby="insight-title">
+                <h3 id="insight-title">Цена заказа выросла примерно на&nbsp;33%</h3>
+                <p>Из 100 заявок раньше получалось 10 заказов, теперь 6. При тех же расходах магазин получил на 15 заказов меньше.</p>
+                <p><strong>Что проверить первым.</strong> Свести расходы, заявки и заказы по поиску и маркетплейсам за оба периода. По общим цифрам нельзя определить, какой канал дал просадку.</p>
+                <div class="insight-action">
+                  <div class="signal" data-insight-signal><span>Повод для обращения</span><strong>Цена заказа ≈ +33%</strong></div>
+                  <a class="button accent" href="#agency-request" data-open="request" data-flight="insight">Посмотреть запрос в агентство <span aria-hidden="true">→</span></a>
+                </div>
+              </aside>
             </div>
-            <div class="brief-preview-bottom"><p id="brief-example-caption">В пилоте зритель сможет передать бриф по своему решению. Здесь доступно копирование.</p><button class="ghost" id="brief-to-quiz" type="button" data-open-stage="diagnosis">Пройти 4 вопроса</button><button class="button strong" id="copy-brief" type="button" hidden>Скопировать бриф</button></div>
-            <textarea class="copy-fallback" readonly hidden aria-label="Текст для копирования"></textarea><p class="copy-status" role="status"></p>
           </section>
-          <noscript><p class="demo-note">Чтобы пройти диагностику и собрать свой бриф, включите JavaScript. Выше показан пример брифа.</p></noscript>
-        </section>
+
+          <section class="scene request-scene" id="agency-request" data-panel="request" aria-labelledby="request-title">
+            <div class="request-grid">
+              <article class="request-card">
+                <div class="data-heading"><span class="request-label">Что получает команда</span><span class="sample-tag">Учебный запрос</span></div>
+                <div class="signal request-signal" data-request-signal><span>Повод для обращения</span><strong>Цена заказа ≈ +33%</strong></div>
+                <h3 id="request-title">Разобраться, где теряются заказы</h3>
+                <p class="request-quote">«У нас стало больше заявок, но заказов меньше. Хотим понять, какую часть бюджета оставить в поиске и на маркетплейсах в следующем месяце».</p>
+                <dl class="request-fields">
+                  <div><dt>Кто обращается</dt><dd>Интернет-магазин товаров для дома</dd></div>
+                  <div><dt>Что можно передать</dt><dd>Выгрузки расходов и статусов заказов за два периода</dd></div>
+                  <div><dt>Что нужно на выходе</dt><dd>Разбор стоимости заказа по каналам и рекомендации перед пересмотром бюджета</dd></div>
+                  <div><dt>Когда нужно решение</dt><dd>До согласования медиаплана на следующий месяц</dd></div>
+                </dl>
+                <div class="copy-controls" hidden>
+                  <button class="button primary" type="button" id="copy-request">Скопировать пример запроса</button>
+                  <p class="copy-status" role="status"></p>
+                  <textarea class="copy-fallback" aria-label="Текст запроса для копирования" readonly hidden></textarea>
+                </div>
+              </article>
+
+              <aside class="team-card" aria-labelledby="team-title">
+                <h3 id="team-title">С чего начать разговор</h3>
+                <p>Есть конкретное решение по бюджету, срок и данные, с которыми можно начать разбор.</p>
+                <p><strong>Первый вопрос клиенту.</strong> Как вы связываете заказ с рекламным источником в поиске и на маркетплейсах?</p>
+                <a class="text-link" href="#pilot">Как проверить пилот <span aria-hidden="true">↓</span></a>
+              </aside>
+            </div>
+          </section>
+        </div>
       </div>
     </section>
 
     <section class="pilot" id="pilot" aria-labelledby="pilot-title">
       <div class="wrap">
-        <p class="section-label"><span>02</span> Проверка гипотезы</p>
-        <div class="pilot-header"><h2 id="pilot-title">Один выпуск.<br>Два маршрута.</h2><p>Проверю, помогает ли диагностика привлекать больше обращений, которые команда готова взять в работу.</p></div>
-        <div class="pilot-grid">
-          <ol class="routes" aria-label="Группы сравнения">
-            <li class="route"><span class="route-code">А</span><div><h3>Текущий маршрут</h3><p>Выпуск <span aria-hidden="true">→</span> Обычная навигация</p></div></li>
-            <li class="route route-new"><span class="route-code">Б</span><div><h3>Маршрут пилота</h3><p>Выпуск <span aria-hidden="true">→</span> Диагностика <span aria-hidden="true">→</span> Бриф</p></div></li>
-          </ol>
-          <section class="metric" aria-labelledby="metric-title">
-            <div class="metric-top"><h3 id="metric-title">Подходящие обращения на 1 000 визитов</h3><span>Учебные числа</span></div>
-            <div class="metric-bars">
-              <div class="bar-row"><span aria-label="Маршрут А">А</span><div class="bar-track" aria-hidden="true"><i style="--portion:.3125"></i></div><strong>5</strong></div>
-              <div class="bar-row bar-variant"><span aria-label="Маршрут Б">Б</span><div class="bar-track" aria-hidden="true"><i id="variant-bar" style="--portion:.5"></i></div><strong id="variant-number">8</strong></div>
-            </div>
-            <div class="metric-bottom"><label for="variant">Обращения в группе Б</label><input id="variant" type="range" min="0" max="16" value="8" disabled><output id="difference" for="variant" aria-live="polite">+3 к маршруту А</output></div>
-          </section>
+        <div class="pilot-header">
+          <h2 id="pilot-title">Проверить на одном выпуске</h2>
+          <p>Цель пилота — выяснить, сколько зрителей приходят с задачами, которые команда готова взять в работу.</p>
         </div>
+        <ol class="routes" aria-label="Два маршрута для сравнения">
+          <li class="route"><span class="route-code">А</span><div><h3>Как сейчас</h3><p>Выпуск → текущий маршрут к обращению</p></div></li>
+          <li class="route route-new"><span class="route-code">Б</span><div><h3>С разбором</h3><p>Выпуск → разбор → запрос с контекстом</p></div></li>
+        </ol>
         <div class="test-method">
-          <div><h3>Кого сравним</h3><p>При достаточном трафике случайно разделим посетителей страницы выпуска и дадим обеим группам одинаковый срок для обращения.</p></div>
-          <div><h3>Что засчитаем</h3><p>Исключим дубли. До старта согласуем признаки подходящего запроса, например целевой сегмент, конкретная задача и понятный срок.</p></div>
-          <div><h3>За чем ещё проследим</h3><p>Посмотрим, сколько людей заканчивают диагностику, и сравним долю обращений, которые команда принимает в работу.</p></div>
+          <div><h3>Кого сравним</h3><p>Если трафика хватит, случайно разделим посетителей страницы одного выпуска. У обеих групп будет одинаковый срок для обращения.</p></div>
+          <div><h3>Что засчитаем</h3><p>Целевой сегмент, конкретная задача и понятный срок. Команда согласует признаки до запуска и отметит подходящие запросы. Дубли исключим.</p></div>
+          <div><h3>Как примем решение</h3><p>Сравним подходящие обращения на 1 000 визитов и долю обращений, взятых в работу. При малом трафике сначала проверим сценарий с несколькими зрителями.</p></div>
         </div>
-        <details class="pilot-details"><summary>Что потребуется от команды</summary><p>Один выпуск и место для ссылки под ним. От команды также нужны критерии подходящего запроса и человек, который сможет отмечать принятые обращения. При малом трафике сначала проверю сам сценарий с несколькими зрителями.</p></details>
-        <details class="pilot-details"><summary>Как примем решение после теста</summary><p>Если подходящих обращений станет больше на ту же тысячу визитов и доля принятых в работу не снизится, попробуем маршрут на следующем выпуске. Если люди начинают диагностику, но редко заканчивают, сначала проверю, какой вопрос их останавливает.</p></details>
       </div>
     </section>
 
     <section class="author wrap" id="author" aria-labelledby="author-title">
-      <p class="section-label"><span>03</span> Роль в проекте</p>
       <div class="author-grid">
-        <div><h2 id="author-title">Что я возьму<br>на себя</h2><p>Подготовлю текст для выпуска и страниц, соберу диагностику с брифом и опишу события для аналитики. После запуска разберу, на каких шагах люди уходят и какие запросы команда принимает в работу.</p></div>
+        <div><h2 id="author-title">Что я возьму на себя</h2><p>Подготовлю текст и ссылку для выпуска, соберу разбор с формой запроса и опишу события для аналитики. После запуска посмотрю, какие задачи дошли до команды и на каких шагах люди ушли.</p></div>
         <div class="proof">
           <article><span>Colife</span><strong>629</strong><p>квалифицированных лидов из контентных воронок и лид-магнитов</p></article>
           <article><span>Keys To Moscow</span><strong>43 тыс.</strong><p>подписчиков основного канала. Запустил проект и выстроил органическое привлечение.</p></article>
@@ -144,7 +170,7 @@
       </div>
     </section>
     <section class="closing wrap" id="contact" aria-labelledby="closing-title">
-      <div><h2 id="closing-title">Обсудим пилот?</h2><p>Могу показать диагностику на примере выпуска и обсудить, как её запустить с вашей командой.</p></div>
+      <div><h2 id="closing-title">Обсудим пилот?</h2><p>Покажу, как встроить разбор в выпуск и оценить первые обращения.</p></div>
       <div class="closing-actions"><a class="button primary" href="https://t.me/artyom_nekrasov">Написать в Telegram <span aria-hidden="true">↗</span></a><a class="text-link" href="../../">Портфолио и резюме</a></div>
     </section>
   </main>
@@ -153,7 +179,7 @@
     <span>Артём Некрасов</span>
     <a href="mailto:artem.nekras@mail.ru">artem.nekras@mail.ru</a>
     <a href="https://sbermarketing.ru/media360" target="_blank" rel="noopener">Направление «Медиа 360»</a>
-    <button class="motion-switch" id="motion-switch" type="button" hidden aria-pressed="false">Сократить анимацию</button>
+    <button class="motion-switch" id="motion-switch" type="button" hidden>Сократить анимацию</button>
   </footer>
 </body>
 </html>

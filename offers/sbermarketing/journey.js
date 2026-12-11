@@ -1,215 +1,211 @@
 (() => {
-  const journey = document.querySelector('.journey');
-  const controls = [...journey.querySelectorAll('[data-stage]')];
-  const brief = journey.querySelector('#stage-brief');
-  const fields = brief.querySelector('.brief-summary');
-  const tag = brief.querySelector('#brief-example-label');
-  const caption = brief.querySelector('#brief-example-caption');
-  const toQuiz = brief.querySelector('#brief-to-quiz');
-  const copy = brief.querySelector('#copy-brief');
-  const fallback = brief.querySelector('textarea');
-  const status = brief.querySelector('[role="status"]');
-  const initialBrief = fields.innerHTML;
-  const initialCaption = caption.textContent;
-  let briefText = '';
-
   const root = document.documentElement;
+  const journey = document.querySelector('.journey');
+  const tabs = journey.querySelector('.journey-tabs');
+  const tabButtons = [...tabs.querySelectorAll('[data-stage]')];
+  const panels = [...journey.querySelectorAll('[data-panel]')];
   const motionButton = document.getElementById('motion-switch');
-  const deck = document.querySelector('.deck');
-  const stageArt = journey.querySelector('.stage-art');
-  const chart = document.querySelector('.metric');
-  let manualReduction = false;
-  const motionOff = () => manualReduction || reducedMotion.matches;
-  let flight = null;
-  let activeStage = 'brief';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stageAtHash = { '#diagnostic': 'analysis', '#case-analysis': 'analysis', '#agency-request': 'request' };
+  const flightPaths = {
+    hero: ['[data-hero-signal]', '[data-analysis-signal]'],
+    insight: ['[data-insight-signal]', '[data-request-signal]'],
+  };
+  let manualReduction = false;
+  let flight = null;
+  let receiving = null;
+  const motionOff = () => manualReduction || reducedMotion.matches;
   try { manualReduction = localStorage.getItem('media-mix-motion') === 'reduced'; } catch {}
+
+  function clearMotion() {
+    flight?.cancel();
+    receiving?.classList.remove('signal-receive');
+    receiving = null;
+  }
 
   function showMotionPreference() {
     root.toggleAttribute('data-reduced-motion', motionOff());
     if (motionOff()) {
-      deck.removeAttribute('data-intro');
-      chart.removeAttribute('data-chart-intro');
-      flight?.cancel();
+      clearMotion();
+      panels.forEach((panel) => delete panel.dataset.transition);
     }
-    motionButton.setAttribute('aria-pressed', String(manualReduction));
+    motionButton.setAttribute('aria-pressed', String(motionOff()));
     motionButton.textContent = manualReduction ? 'Вернуть анимацию' : 'Сократить анимацию';
     motionButton.hidden = reducedMotion.matches;
   }
 
+  function openStage(name, { focus = false, animate = false } = {}) {
+    const changed = journey.dataset.step !== name;
+    journey.dataset.step = name;
+    for (const panel of panels) {
+      const current = panel.dataset.panel === name;
+      panel.hidden = !current;
+      if (!current) delete panel.dataset.transition;
+      if (current && changed && animate && !motionOff()) {
+        panel.dataset.transition = name === 'analysis' ? 'back' : 'forward';
+      }
+    }
+    for (const tab of tabButtons) {
+      const current = tab.dataset.stage === name;
+      tab.setAttribute('aria-selected', String(current));
+      tab.tabIndex = current ? 0 : -1;
+      if (current && focus) tab.focus({ preventScroll: true });
+    }
+  }
+
+  function flySignal(source, from, destination) {
+    const to = destination.getBoundingClientRect();
+    if (!to.width || to.bottom <= 0 || to.top >= innerHeight) return;
+
+    const overlay = source.cloneNode(true);
+    overlay.classList.add('signal-flight');
+    overlay.setAttribute('aria-hidden', 'true');
+    Object.assign(overlay.style, {
+      left: from.left + 'px', top: from.top + 'px',
+      width: from.width + 'px', height: from.height + 'px',
+    });
+    document.body.append(overlay);
+    const offsetX = to.left - from.left;
+    const offsetY = to.top - from.top;
+    const animation = overlay.animate([
+      { transform: 'none', opacity: .97 },
+      { transform: 'translate(' + offsetX * .53 + 'px,' + (offsetY * .53 - 23) + 'px)', opacity: 1, offset: .5 },
+      { transform: 'translate(' + offsetX + 'px,' + offsetY + 'px) scale(' + to.width / from.width + ',' + to.height / from.height + ')', opacity: .3 },
+    ], { duration: 540, easing: 'cubic-bezier(.22,.74,.28,1)' });
+    flight = animation;
+
+    function finish(arrived) {
+      overlay.remove();
+      if (flight !== animation) return;
+      flight = null;
+      if (arrived && !motionOff() && destination.getClientRects().length) {
+        receiving = destination;
+        destination.classList.add('signal-receive');
+      }
+    }
+
+    animation.finished.then(() => finish(true), () => finish(false));
+  }
+
   showMotionPreference();
-  window.addEventListener('pagehide', () => flight?.cancel());
   reducedMotion.addEventListener('change', showMotionPreference);
+  window.addEventListener('pagehide', clearMotion);
+  window.addEventListener('hashchange', () => {
+    const stage = stageAtHash[location.hash];
+    if (stage) {
+      clearMotion();
+      openStage(stage);
+    }
+  });
   motionButton.addEventListener('click', () => {
     manualReduction = !manualReduction;
     try { localStorage.setItem('media-mix-motion', manualReduction ? 'reduced' : 'default'); } catch {}
     showMotionPreference();
   });
+  journey.addEventListener('animationend', (event) => {
+    if (event.animationName === 'receive') event.target.classList.remove('signal-receive');
+    if (event.animationName === 'enter' && event.target.matches('[data-panel]')) delete event.target.dataset.transition;
+  });
 
-  if (!motionOff() && !location.hash) {
-    deck.setAttribute('data-intro', '');
-    deck.addEventListener('animationend', (event) => {
-      if (event.animationName !== 'fan-in') return;
-      const last = deck.querySelector('.deck-extra-right');
-      const finalCard = last.getClientRects().length ? last : deck.querySelector('.step-brief');
-      if (event.target === finalCard) deck.removeAttribute('data-intro');
+  for (const panel of panels) {
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'tab-' + panel.dataset.panel);
+    panel.tabIndex = 0;
+  }
+  openStage(stageAtHash[location.hash] || 'analysis');
+  tabs.hidden = false;
+  for (const tab of tabButtons) {
+    tab.addEventListener('click', () => {
+      clearMotion();
+      if (location.hash === '#agency-request' || location.hash === '#case-analysis') {
+        history.replaceState(null, '', '#diagnostic');
+      }
+      openStage(tab.dataset.stage, { animate: true });
     });
-  }
-
-  function openStage(name, focus = false) {
-    const direction = controls.findIndex((control) => control.dataset.stage === name)
-      > controls.findIndex((control) => control.dataset.stage === activeStage) ? 'forward' : 'back';
-    activeStage = name;
-    stageArt.dataset.art = name;
-    journey.dataset.step = name;
-    for (const control of controls) {
-      const current = control.dataset.stage === name;
-      control.setAttribute('aria-selected', String(current));
-      control.tabIndex = current ? 0 : -1;
-      const stage = document.getElementById(control.getAttribute('aria-controls'));
-      const wasHidden = stage.hidden;
-      stage.hidden = !current;
-      if (current && wasHidden) stage.dataset.activeTransition = direction;
-      else if (!current) delete stage.dataset.activeTransition;
-      if (current && focus) control.focus({ preventScroll: true });
-    }
-  }
-
-  function sendCardToDemo(event, link) {
-    if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const name = link.dataset.openStage;
-    if (motionOff() || !Element.prototype.animate || event.detail === 0) {
-      openStage(name);
-      return;
-    }
-
-    const card = deck.querySelector(`.step-${name} img`);
-    if (!card || !card.complete || !card.naturalWidth) {
-      openStage(name);
-      return;
-    }
-
-    const from = card.getBoundingClientRect();
-    if (from.bottom < 0 || from.top > innerHeight) {
-      openStage(name);
-      return;
-    }
-
-    event.preventDefault();
-    flight?.cancel();
-    deck.removeAttribute('data-intro');
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    openStage(name, true);
-    journey.scrollIntoView({ block: 'start', behavior: 'instant' });
-    const to = stageArt.getBoundingClientRect();
-
-    const image = card.cloneNode();
-    image.className = 'card-flight';
-    image.setAttribute('aria-hidden', 'true');
-    Object.assign(image.style, { top: `${to.top}px`, left: `${to.left}px`, width: `${to.width}px`, height: `${to.height}px` });
-    document.body.append(image);
-    const start = `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
-    const currentFlight = image.animate([
-      { transform: start, opacity: .92, offset: 0 },
-      { opacity: 1, offset: .78 },
-      { transform: 'none', opacity: .26 },
-    ], { duration: 540, easing: 'cubic-bezier(.22,.74,.28,1)' });
-    flight = currentFlight;
-    const removeFlight = () => {
-      image.remove();
-      if (flight === currentFlight) flight = null;
-    };
-    currentFlight.finished.then(removeFlight, removeFlight);
-  }
-
-  for (const control of controls) {
-    control.addEventListener('click', () => openStage(control.dataset.stage));
-    control.addEventListener('keydown', (event) => {
-      const index = controls.indexOf(control);
-      const positions = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: controls.length - 1 };
-      if (!(event.key in positions)) return;
+    tab.addEventListener('keydown', (event) => {
+      const positions = { ArrowRight: 1, ArrowLeft: 1, Home: 0, End: 1 };
+      if (!Object.hasOwn(positions, event.key)) return;
       event.preventDefault();
-      const next = controls[(positions[event.key] + controls.length) % controls.length];
-      openStage(next.dataset.stage, true);
+      const position = event.key.startsWith('Arrow') ? 1 - tabButtons.indexOf(tab) : positions[event.key];
+      tabButtons[position].click();
+      tabButtons[position].focus({ preventScroll: true });
     });
   }
-  document.querySelectorAll('[data-open-stage]').forEach((item) => {
-    item.addEventListener('click', (event) => {
-      if (item instanceof HTMLAnchorElement) sendCardToDemo(event, item);
-      else openStage(item.dataset.openStage, true);
-    });
-  });
 
-  if ('IntersectionObserver' in window) {
-    const chartObserver = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      chartObserver.disconnect();
-      if (!motionOff()) chart.setAttribute('data-chart-intro', '');
-    }, { threshold: .35 });
-    chartObserver.observe(chart);
-  }
-  journey.addEventListener('pilot:brief', (event) => {
-    const { rows, text, sample } = event.detail;
-    const items = rows.map(([label, answer]) => {
-      const row = document.createElement('div');
-      const term = document.createElement('dt');
-      const description = document.createElement('dd');
-      term.textContent = label;
-      description.textContent = answer;
-      row.append(term, description);
-      return row;
+  for (const link of document.querySelectorAll('a[data-open]')) {
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      clearMotion();
+      const path = flightPaths[link.dataset.flight];
+      const canFly = path && event.detail > 0 && !motionOff() && typeof Element.prototype.animate === 'function';
+      const source = canFly ? document.querySelector(path[0]) : null;
+      const destination = canFly ? document.querySelector(path[1]) : null;
+      const signalRect = source?.getBoundingClientRect();
+      const signalVisible = signalRect && signalRect.bottom > 0 && signalRect.top < innerHeight;
+      const from = source && destination ? (signalVisible ? signalRect : link.getBoundingClientRect()) : null;
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      openStage(link.dataset.open, { focus: true, animate: !from });
+      journey.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (from) flySignal(source, from, destination);
     });
-    fields.replaceChildren(...items);
-    tag.textContent = sample ? 'Пример' : 'Из ответов';
-    caption.textContent = 'Черновик готов. Его можно скопировать для обсуждения.';
-    toQuiz.textContent = 'К результату';
-    briefText = text;
-    copy.hidden = false;
-    fallback.hidden = true;
-    status.textContent = '';
-    openStage('brief', true);
-  });
-  journey.addEventListener('pilot:reset', () => {
-    fields.innerHTML = initialBrief;
-    tag.textContent = 'Пример';
-    caption.textContent = initialCaption;
-    toQuiz.textContent = 'Пройти 4 вопроса';
-    copy.hidden = true;
-    fallback.hidden = true;
-    status.textContent = '';
-  });
-  copy.addEventListener('click', async () => {
+  }
+
+  const metrics = {
+    lead: { amounts: [500, 400], labels: ['500 ₽', '400 ₽'], name: 'Цена заявки' },
+    order: { amounts: [5000, 6667], labels: ['5 000 ₽', '≈6 667 ₽'], name: 'Цена заказа' },
+  };
+  const chart = document.querySelector('.data-chart');
+  const bars = [...chart.querySelectorAll('.bar-track i')];
+  const values = [...chart.querySelectorAll('[data-before], [data-after]')];
+  const metricControls = document.querySelector('.metric-controls');
+  const metricButtons = [...metricControls.querySelectorAll('button')];
+
+  function renderMetric(name, announce = false) {
+    const metric = metrics[name];
+    const max = Math.max(...metric.amounts);
+    chart.dataset.mode = name;
+    bars.forEach((bar, index) => {
+      bar.style.setProperty('--portion', String(metric.amounts[index] / max));
+      values[index].textContent = metric.labels[index];
+    });
+    metricButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.metric === name)));
+    if (announce) {
+      chart.querySelector('[data-chart-status]').textContent = metric.name + '. Период 1: ' + metric.labels[0] + '. Период 2: ' + metric.labels[1] + '.';
+    }
+  }
+
+  chart.hidden = false;
+  metricControls.hidden = false;
+  document.querySelector('.data-details').open = false;
+  renderMetric('lead');
+  metricButtons.forEach((button) => button.addEventListener('click', () => renderMetric(button.dataset.metric, true)));
+
+  const copyControls = document.querySelector('.copy-controls');
+  const copyButton = document.getElementById('copy-request');
+  const copyStatus = copyControls.querySelector('[role="status"]');
+  const fallback = copyControls.querySelector('textarea');
+  copyControls.hidden = false;
+  copyButton.addEventListener('click', async () => {
+    const fields = [...document.querySelectorAll('.request-fields > div')].map((row) =>
+      row.querySelector('dt').textContent + ': ' + row.querySelector('dd').textContent
+    );
+    const message = [
+      'Учебный запрос. ' + document.getElementById('request-title').textContent,
+      document.querySelector('.request-quote').textContent,
+      'При расходах 300 000 ₽ за период заявка подешевела на 20%, а заказ подорожал примерно на 33%.',
+      ...fields,
+    ].join('\n');
     try {
-      await navigator.clipboard.writeText(briefText);
+      await navigator.clipboard.writeText(message);
+      fallback.hidden = true;
+      copyStatus.textContent = 'Пример запроса скопирован.';
     } catch {
-      fallback.value = briefText;
       fallback.hidden = false;
+      fallback.value = message;
       fallback.focus();
       fallback.select();
-      let copied = false;
-      try { copied = document.execCommand('copy'); } catch {}
-      if (!copied) {
-        status.textContent = 'Текст выделен. Скопируйте его с клавиатуры или через меню.';
-        return;
-      }
-      fallback.hidden = true;
-      copy.focus({ preventScroll: true });
+      copyStatus.textContent = 'Текст выделен. Скопируйте его с клавиатуры или через меню.';
     }
-    status.textContent = 'Бриф скопирован.';
-  });
-
-  const variant = document.getElementById('variant');
-  const bar = document.getElementById('variant-bar');
-  const number = document.getElementById('variant-number');
-  const difference = document.getElementById('difference');
-  root.setAttribute('data-enhanced', '');
-  variant.disabled = false;
-  variant.addEventListener('input', () => {
-    chart.removeAttribute('data-chart-intro');
-    const value = Number(variant.value);
-    const delta = value - 5;
-    bar.style.setProperty('--portion', String(value / Number(variant.max)));
-    number.textContent = value;
-    difference.value = delta === 0 ? 'Поровну' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)} к маршруту А`;
   });
 })();
