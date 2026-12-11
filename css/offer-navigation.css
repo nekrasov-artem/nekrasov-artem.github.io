@@ -1,0 +1,29 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition { pointer-events: none; }
+html[data-offer-navigation]::view-transition-old(root),
+html[data-offer-navigation]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 390ms;
+  animation-timing-function: cubic-bezier(.22,.74,.28,1);
+  animation-fill-mode: both;
+}
+html[data-offer-navigation="portfolio"]::view-transition-old(root) { animation-name: offer-leave-up; }
+html[data-offer-navigation="portfolio"]::view-transition-new(root) { animation-name: offer-arrive-up; }
+html[data-offer-navigation="offer"]::view-transition-old(root) { animation-name: offer-leave-down; }
+html[data-offer-navigation="offer"]::view-transition-new(root) { animation-name: offer-arrive-down; }
+@keyframes offer-leave-up { to { opacity: 0; transform: translateY(-42px) scale(.978); } }
+@keyframes offer-leave-down { to { opacity: 0; transform: translateY(36px) scale(.982); } }
+@keyframes offer-arrive-up { from { opacity: 0; transform: translateY(56px) scale(.985); } }
+@keyframes offer-arrive-down { from { opacity: 0; transform: translateY(-48px) scale(.985); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-offer-arrival] > body > main {
+    animation: 430ms cubic-bezier(.22,.74,.28,1) both;
+  }
+  html[data-offer-arrival="portfolio"] > body > main { animation-name: offer-arrival-up; }
+  html[data-offer-arrival="offer"] > body > main { animation-name: offer-arrival-down; }
+}
+@keyframes offer-arrival-up { from { opacity: .7; translate: 0 34px; } }
+@keyframes offer-arrival-down { from { opacity: .7; translate: 0 -26px; } }

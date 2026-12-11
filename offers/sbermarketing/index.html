@@ -14,9 +14,11 @@
   <meta property="og:url" content="https://nekrasov-artem.github.io/offers/sbermarketing/">
   <meta property="og:image" content="https://nekrasov-artem.github.io/offers/sbermarketing/assets/share.webp">
   <link rel="icon" href="../../assets/favicon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="journey.js" defer></script>
-  <script src="quiz.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=motion2">
+  <link rel="stylesheet" href="../../css/offer-navigation.css">
+  <script src="../../js/offer-navigation.js" async blocking="render"></script>
+  <script src="journey.js?v=motion2" defer></script>
+  <script src="quiz.js?v=motion2" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">К содержанию</a>
@@ -70,7 +72,7 @@
           <blockquote><p>Заявки стали дешевле, а заказов столько же? Проверьте медиамикс за четыре вопроса.</p><footer>Пример ссылки под выпуском</footer></blockquote>
         </div>
         <section class="journey" id="diagnostic" tabindex="-1" aria-labelledby="journey-title">
-          <div class="demo-top"><h3 id="journey-title">Путь зрителя</h3><span class="demo-label">Интерактивное демо</span></div>
+          <div class="demo-top"><div class="demo-heading"><div class="stage-art" aria-hidden="true" data-art="brief"></div><h3 id="journey-title">Путь зрителя</h3></div><span class="demo-label">Интерактивное демо</span></div>
           <div class="journey-tabs" role="tablist" aria-label="Шаги от выпуска до брифа">
             <button type="button" role="tab" id="tab-episode" aria-controls="stage-episode" aria-selected="false" tabindex="-1" data-stage="episode"><span>01</span> Выпуск</button>
             <button type="button" role="tab" id="tab-diagnosis" aria-controls="stage-diagnosis" aria-selected="false" tabindex="-1" data-stage="diagnosis"><span>02</span> Диагностика</button>
@@ -143,7 +145,7 @@
     </section>
     <section class="closing wrap" id="contact" aria-labelledby="closing-title">
       <div><h2 id="closing-title">Обсудим пилот?</h2><p>Могу показать диагностику на примере выпуска и обсудить, как её запустить с вашей командой.</p></div>
-      <div class="closing-actions"><a class="button primary" href="https://t.me/artyom_nekrasov">Написать в Telegram <span aria-hidden="true">↗</span></a><a class="text-link" href="https://nekrasov-artem.github.io/">Портфолио и резюме</a></div>
+      <div class="closing-actions"><a class="button primary" href="https://t.me/artyom_nekrasov">Написать в Telegram <span aria-hidden="true">↗</span></a><a class="text-link" href="../../">Портфолио и резюме</a></div>
     </section>
   </main>
 

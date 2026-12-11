@@ -62,7 +62,7 @@
     const question = questions[step];
     const progress = questions.map((_, index) => `<i${index <= step ? ' class="active"' : ''}></i>`).join('');
     panel.innerHTML = `
-      <form aria-label="Диагностика медиамикса">
+      <form aria-label="Диагностика медиамикса"${moveFocus ? ' data-question-change' : ''}>
         <p class="quiz-status"><span>Вопрос ${step + 1} из ${questions.length}</span><span class="progress" aria-hidden="true">${progress}</span></p>
         <fieldset>
           <legend tabindex="-1">${question.title}</legend>
